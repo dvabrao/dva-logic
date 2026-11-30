@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'com.dvabrao.dvalogic'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.dvabrao.dvalogic'
+        minSdk 24
+        targetSdk 34
+        versionCode runNumber
+        versionName "1.0.${runNumber}"
+    }
+
+    // Chave fixa: assim cada APK novo instala por cima do anterior sem perder o progresso.
+    signingConfigs {
+        release {
+            storeFile file('dvalogic.jks')
+            storePassword 'dvalogic-dva'
+            keyAlias 'dvalogic'
+            keyPassword 'dvalogic-dva'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}

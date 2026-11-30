@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11131b">
+<title>DVA Logic</title>
+<style>:root{--bg:#11131b;--card:#1b1f2d;--card2:#232838;--ink:#e9ebf3;--mute:#8d93ab;--line:#353b52;--thick:#aab0cc;--acc:#7b8cff;--acc2:#ffb347;--sel:#3f56b8;--hl:#1f2638;--same:#33406e;--cell:#161a26;--given:#ffffff;--user:#9db4ff;--err:#ff5d6c;--ok:#4cd38a;--cage:#c9a0ff;--dg:#1d2232;--x:#0b0d13;--clue:#1f3a40;--clueink:#d3eef0;--cwl:#2b3250;--cwin:#3d4c80}
+body.light{--bg:#f3f4f8;--card:#ffffff;--card2:#eef0f6;--ink:#1b1e2a;--mute:#6b7186;--line:#c5c9d6;--thick:#2a2f40;--acc:#4a5ff0;--sel:#b9c6ff;--hl:#e8ecfa;--same:#cdd6ff;--cell:#ffffff;--given:#111;--user:#2f49d8;--cage:#8a4fd8;--dg:#f0eefc;--x:#2a2f40;--clue:#d9f0ee;--clueink:#1d3a3c;--cwl:#ffffff;--cwin:#dfe5ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.hd{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));background:var(--bg);border-bottom:1px solid var(--line)}
+.hd h1{flex:1;margin:0;font-size:17px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:40px;height:40px;border-radius:12px;font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center}
+.ib:active{background:var(--card2)}.ib.sm{width:34px;height:34px;font-size:22px;flex:none}
+.hr{min-width:40px;display:flex;justify-content:flex-end}
+.tm{font-variant-numeric:tabular-nums;color:var(--mute);font-size:15px;padding-right:4px}
+main{max-width:620px;margin:0 auto;padding:12px 8px 40px;display:flex;flex-direction:column;align-items:center}
+.logo{width:100%;max-width:400px;padding:14px 8px 6px;color:var(--ink)}.lg{width:100%;height:auto;display:block}
+.cards{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.card{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border-radius:18px;padding:14px;border:1px solid var(--line)}
+.card:active{transform:scale(.985)}.card b{font-size:17px;display:block}.card small{color:var(--mute);font-size:13px;line-height:1.3;display:block;margin-top:2px}
+.card>div:nth-child(2){flex:1}.dn{color:var(--ok);font-size:13px;font-weight:600;white-space:nowrap}
+.ic{width:54px;height:54px;flex:none;border-radius:15px;display:flex;align-items:center;justify-content:center;font:800 28px Georgia,serif;color:#fff}
+.ic.sm{width:46px;height:46px;font-size:22px}
+.ic1{background:linear-gradient(135deg,#7b8cff,#c06cff)}.ic2{background:linear-gradient(135deg,#ff9f45,#ff6b8b)}.ic2 span{font-size:16px}.ic3{background:linear-gradient(135deg,#2ec4b6,#4d96ff)}
+.lvl .ic{font-size:15px;letter-spacing:1px;font-family:system-ui}.l0 .ic{background:#2e9d68}.l1 .ic{background:#d08a1e}.l2 .ic{background:#c8424f}
+.cont{width:100%;margin-top:10px;background:var(--acc);color:#fff;border-radius:14px;padding:13px;font-weight:700;font-size:15px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.foot{margin-top:26px;color:var(--mute);font-size:12px;text-align:center}
+.leg{display:flex;gap:16px;font-size:12px;color:var(--mute);margin:12px 0 6px;align-self:flex-start;padding-left:4px}.leg .ok{color:var(--ok)}.leg .pg{color:var(--acc2)}
+.nums{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.nb{height:48px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:700;font-variant-numeric:tabular-nums;position:relative}
+.nb.ok{background:rgba(76,211,138,.16);border-color:var(--ok);color:var(--ok)}.nb.ok::after{content:"✓";position:absolute;top:2px;right:5px;font-size:10px}
+.nb.pg{border-color:var(--acc2)}.nb.pg::after{content:"●";position:absolute;top:1px;right:5px;font-size:9px;color:var(--acc2)}
+.btn{background:var(--card2);border-radius:12px;padding:12px 18px;font-weight:600;border:1px solid var(--line)}.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}.btn.wide{width:100%;margin-top:14px}
+.loading{padding:60px 0;color:var(--mute)}
+.sub{color:var(--mute);font-size:13px;margin:0 0 8px;text-align:center}.sub b{color:var(--ink)}
+.bdg{display:inline-block;margin-left:4px;color:var(--ok);font-size:12px}
+.hint2{color:var(--mute);font-size:12px;text-align:center;margin-top:10px;max-width:440px;line-height:1.4}
+.opt{color:var(--mute);font-size:13px;margin-top:12px;display:flex;gap:8px;align-items:center}
+/* ---------- tabuleiro ---------- */
+.board{display:grid;border:2.5px solid var(--thick);border-radius:4px;overflow:hidden;user-select:none;touch-action:manipulation}
+.sdk .c{position:relative;height:var(--cs);background:var(--cell);border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:calc(var(--cs)*.58);cursor:pointer}
+.sdk .c.rT{border-right:2.5px solid var(--thick)}.sdk .c.bT{border-bottom:2.5px solid var(--thick)}.sdk .c.r0{border-right:0}.sdk .c.b0{border-bottom:0}
+.sdk .c.dg{background:var(--dg)}.sdk .c.hl{background:var(--hl)}.sdk .c.same{background:var(--same)}.sdk .c.sel{background:var(--sel)}
+.sdk .v{color:var(--user);font-weight:500}.sdk .c.g .v{color:var(--given);font-weight:700}
+.sdk .c.err .v{color:var(--err)}.sdk .c.err{box-shadow:inset 0 0 0 2px var(--err)}
+.nt{position:absolute;inset:2px;display:grid;font-size:calc(var(--cs)*.24);color:var(--mute);line-height:1;align-items:center;justify-items:center}
+.killer .nt{inset:calc(var(--cs)*.22) 3px 3px 3px;font-size:calc(var(--cs)*.2)}
+.cg{position:absolute;border:0 solid var(--cage);border-width:1.4px;border-style:none;pointer-events:none}
+.cs{position:absolute;top:1px;left:3px;font-size:calc(var(--cs)*.22);font-weight:700;color:var(--cage);line-height:1;background:var(--cell);padding:0 1px;border-radius:2px;z-index:1}
+.sdk .c.sel .cs,.sdk .c.hl .cs,.sdk .c.same .cs{background:transparent}
+.tools{display:flex;gap:4px;margin-top:12px;width:100%;max-width:520px;justify-content:space-between}
+.tools button{flex:1;display:flex;flex-direction:column;align-items:center;font-size:22px;padding:6px 0;border-radius:12px}.tools button:active{background:var(--card2)}
+.tools small{font-size:11px;color:var(--mute);margin-top:2px}.tools button.on{background:var(--acc);color:#fff}.tools button.on small{color:#fff}
+.pad{display:grid;gap:5px;width:100%;max-width:520px;margin-top:8px}
+.pad button{height:52px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:24px;font-weight:600;color:var(--user)}
+.pad button:active{background:var(--sel)}.pad button.full{opacity:.25}
+/* cruzadas */
+.cw .c{height:var(--cs);border-right:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.cw .c.x{background:#07080c}body.light .cw .c.x{background:#2a2f40}
+.cw .c.l{background:var(--cwl);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--cs)*.6);color:var(--ink);cursor:pointer;text-transform:uppercase}
+.cw .c.inw{background:var(--cwin)}.cw .c.sel{background:var(--sel)}.cw .c.err{color:var(--err);box-shadow:inset 0 0 0 2px var(--err)}.cw .c.hnt{color:var(--acc2)}.cw .c.fin{color:var(--ok)}
+.cw .c.k{background:var(--clue);display:flex;flex-direction:column;cursor:pointer}
+.q{flex:1;display:flex;align-items:center;justify-content:center;position:relative;padding:1px 2px;min-height:0;font-size:var(--fs);line-height:1.05;color:var(--clueink);text-align:center;overflow:hidden}
+.q span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;hyphens:auto}
+.two .q span{-webkit-line-clamp:2}.two .q+.q{border-top:1px solid var(--line)}
+.q i{position:absolute;font-style:normal;color:var(--acc2);font-size:calc(var(--fs)*1.2);right:0;bottom:-1px}
+.q.on{background:var(--sel);color:#fff}
+.cbar{display:flex;align-items:center;gap:6px;width:100%;max-width:600px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:8px;min-height:52px}
+#cb{flex:1;font-size:15px;line-height:1.25;text-align:center}#cb small{color:var(--mute)}#cb .ar{color:var(--acc2);font-weight:800}
+.kb{width:100%;max-width:560px;margin-top:6px;display:flex;flex-direction:column;gap:6px}
+.kb div{display:flex;gap:4px;justify-content:center}
+.kb button{flex:1;max-width:46px;height:46px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:17px}
+.kb button:active{background:var(--sel)}.kb .bk{max-width:70px;flex:1.5}
+/* caça-palavras */
+.wsb{position:relative;touch-action:none;user-select:none;border:2px solid var(--thick);border-radius:6px;background:var(--cell);box-sizing:content-box}
+.wsg{display:grid;font-weight:700;letter-spacing:0}.wsg div{display:flex;align-items:center;justify-content:center}
+#sv{position:absolute;inset:0;pointer-events:none}
+.wl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;max-width:560px}
+.wl span{padding:5px 10px;border-radius:20px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600}
+.wl span.f{text-decoration:line-through;opacity:.75;border-color:var(--wc);box-shadow:inset 4px 0 0 var(--wc)}
+.wl .cnt{width:100%;text-align:center;color:var(--mute);font-size:12px}
+/* avisos */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:#000c;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;transition:.25s;z-index:50;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.ov{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:40;padding:20px}
+.md{background:var(--card);border-radius:20px;padding:22px;text-align:center;width:100%;max-width:340px;border:1px solid var(--line)}
+.md h2{margin:4px 0}.md p{color:var(--mute)}.big{font-size:46px}.mb{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+
+.sdk .c.j0{background:rgba(123,140,255,.10)}.sdk .c.j1{background:rgba(255,179,71,.10)}.sdk .c.j2{background:rgba(46,196,182,.10)}.sdk .c.j3{background:rgba(255,107,139,.10)}.sdk .c.j4{background:rgba(154,240,26,.08)}.sdk .c.j5{background:rgba(192,108,255,.11)}.sdk .c.j6{background:rgba(0,187,249,.10)}.sdk .c.j7{background:rgba(255,217,61,.09)}.sdk .c.j8{background:rgba(255,255,255,.04)}
+.about{width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:10px;line-height:1.5;font-size:15px}.about ul{padding-left:18px;margin:8px 0}.about li{margin:4px 0}.about .ver{font-size:18px;margin-top:0}.about .mute{color:var(--mute);font-size:13px}.about .cp{color:var(--mute);font-size:13px;margin-bottom:0;text-align:center}
+</style></head>
+<body><div id="app"></div>
+<script>// ===================== BANCO DE PALAVRAS CRUZADAS =====================
+// formato: PALAVRA|Dica  (acentos e espaços são removidos na grade, como na Coquetel)
+const CW_EASY=`
+CASA|Lugar onde se mora
+SOL|Astro rei
+LUA|Satélite da Terra
+MAR|Água salgada sem fim
+RIO|Curso de água doce
+GATO|Felino doméstico
+CÃO|Melhor amigo do homem
+BOLA|Brinquedo redondo
+PÃO|Feito na padaria
+LEITE|Bebida que vem da vaca
+OVO|Posto pela galinha
+MESA|Móvel das refeições
+CAMA|Móvel para dormir
+PORTA|Entrada da casa
+JANELA|Abertura para ventilar
+CARRO|Veículo de quatro rodas
+AVIÃO|Voa com passageiros
+NAVIO|Embarcação grande
+TREM|Anda sobre trilhos
+ÁGUA|Mata a sede
+FOGO|Queima e aquece
+TERRA|Nosso planeta
+CÉU|Onde ficam as nuvens
+NUVEM|Traz a chuva
+CHUVA|Cai das nuvens
+VENTO|Ar em movimento
+FLOR|A rosa é uma
+ÁRVORE|Tem tronco e galhos
+FOLHA|Parte verde da planta
+FRUTA|Maçã ou banana
+UVA|Fruta do vinho
+PERA|Fruta parecida com a maçã
+MANGA|Fruta ou parte da camisa
+LIMÃO|Fruta azeda da limonada
+MEL|Feito pelas abelhas
+SAL|Tempero que vem do mar
+AÇÚCAR|Adoça o café
+CAFÉ|Bebida do cafezinho
+ARROZ|Par do feijão
+FEIJÃO|Par do arroz
+MILHO|Vira pipoca
+QUEIJO|Derivado do leite
+BOLO|Doce de aniversário
+SOPA|Prato quente de colher
+PRATO|Onde se serve a comida
+COPO|Recipiente para beber
+FACA|Talher que corta
+GARFO|Talher com dentes
+COLHER|Talher da sopa
+LIVRO|Tem páginas para ler
+LÁPIS|Escreve e apaga
+CANETA|Escreve com tinta
+PAPEL|Folha para escrever
+ESCOLA|Lugar de estudar
+ALUNO|Estudante
+MÉDICO|Cuida da saúde
+DENTE|Fica na boca e mastiga
+OLHO|Órgão da visão
+NARIZ|Órgão do olfato
+BOCA|Por onde se come
+MÃO|Tem cinco dedos
+PÉ|Usa sapato
+BRAÇO|Membro superior
+PERNA|Membro inferior
+CABEÇA|Parte de cima do corpo
+CABELO|Cresce na cabeça
+PAI|Genitor
+MÃE|Genitora
+FILHO|Descendente
+IRMÃO|Filho dos mesmos pais
+AVÔ|Pai do pai
+TIA|Irmã da mãe
+AMOR|Sentimento profundo
+PAZ|Contrário de guerra
+FESTA|Comemoração
+NATAL|Festa de 25 de dezembro
+ANO|Tem 12 meses
+MÊS|Tem cerca de 30 dias
+DIA|Tem 24 horas
+HORA|Tem 60 minutos
+NOITE|Período escuro
+TARDE|Vem depois da manhã
+VERÃO|Estação mais quente
+FRIO|Contrário de calor
+AZUL|Cor do céu
+VERDE|Cor da grama
+ROSA|Flor ou cor
+PRETO|Cor do carvão
+BRANCO|Cor da neve
+LEÃO|Rei da selva
+URSO|Animal peludo e grande
+PATO|Ave que nada e grasna
+VACA|Dá leite
+BOI|Macho da vaca
+CAVALO|Animal de montaria
+PEIXE|Vive na água
+SAPO|Anfíbio que coaxa
+RATO|Roedor pequeno
+COBRA|Réptil sem patas
+MACACO|Adora banana
+GALO|Canta de manhã
+PORCO|Vive no chiqueiro
+ABELHA|Produz mel
+FORMIGA|Inseto trabalhador
+ZEBRA|Cavalo listrado
+TIGRE|Felino listrado
+BALEIA|Maior animal do mar
+LOBO|Uiva para a lua
+AVE|Tem penas e asas
+RÁDIO|Aparelho que toca música
+TELEFONE|Aparelho para ligar
+RELÓGIO|Marca as horas
+CHAVE|Abre a porta
+SAPATO|Calçado
+MEIA|Vai dentro do sapato
+CAMISA|Roupa com botões
+CHAPÉU|Protege a cabeça do sol
+SALA|Cômodo das visitas
+QUARTO|Cômodo de dormir
+COZINHA|Cômodo de cozinhar
+BANHO|Toma-se no chuveiro
+PRAIA|Tem areia e mar
+AREIA|Grãos da praia
+PEDRA|Rocha pequena
+OURO|Metal precioso amarelo
+PRATA|Metal precioso branco
+FERRO|Metal do aço
+RUA|Via da cidade
+CIDADE|Maior que uma vila
+PAÍS|Nação
+BRASIL|País do samba
+JOGO|Partida, disputa
+GOL|Ponto no futebol
+TIME|Equipe
+MÚSICA|Arte dos sons
+DANÇA|Arte do movimento
+FILME|Passa no cinema
+NOME|Como alguém se chama
+SIM|Contrário de não
+NÃO|Contrário de sim
+BOM|Contrário de mau
+MAU|Contrário de bom
+ALTO|Contrário de baixo
+NOVO|Contrário de velho
+RICO|Tem muito dinheiro
+FELIZ|Contente
+LUZ|Clareia o escuro
+DOCE|Contrário de salgado
+OVELHA|Dá lã
+LÃ|Pelo da ovelha
+ASA|Serve para voar
+NINHO|Casa do passarinho
+OCEANO|Atlântico ou Pacífico
+ILHA|Terra cercada de água
+MORRO|Pequena montanha
+NEVE|Cai no inverno europeu
+GELO|Água congelada
+BANCO|Assento ou instituição
+DINHEIRO|Compra coisas
+PRESENTE|Dado no aniversário
+CARTA|Enviada pelo correio
+SINO|Toca na torre da igreja
+VELA|Ilumina com chama
+CRUZ|Símbolo cristão
+FÉ|Crença
+REI|Usa coroa
+COROA|Usada pelo rei
+IR|Contrário de vir
+LÁ|Contrário de cá
+NÓ|Laço apertado
+OI|Saudação rápida
+UM|Primeiro número
+DOIS|Um mais um
+TRÊS|Dois mais um
+SETE|Dias da semana
+ONZE|Jogadores de um time
+VOVÓ|Mãe da mãe
+BEBÊ|Criança de colo
+NENÊ|Bebê, em casa
+UNHA|Cresce na ponta do dedo
+DEDO|Tem cinco na mão
+TATU|Animal que vira bola
+PIPA|Voa presa na linha
+SACO|Embalagem de papel ou plástico
+LATA|Embalagem de metal
+CESTA|Leva frutas no piquenique
+TETO|Parte de cima da casa
+MURO|Cerca de alvenaria
+PISO|Chão
+TAPETE|Fica no chão da sala
+SOFÁ|Assento da sala
+VASO|Recipiente para flores
+`;
+const CW_MED=`
+ANEL|Joia do dedo
+ARCO|Atira flechas
+ALHO|Tempero com dentes
+CEBOLA|Faz chorar ao cortar
+TOMATE|Fruto do molho vermelho
+ALFACE|Folha da salada
+CENOURA|Raiz laranja
+BATATA|Vira purê
+ABACAXI|Fruta com coroa
+CAJU|Fruta da castanha
+GOIABA|Fruta da goiabada
+COCO|Fruto com água dentro
+MAMÃO|Papaia
+JACA|Fruta grande de casca áspera
+PIRÂMIDE|Monumento do Egito
+EGITO|País das pirâmides
+ROMA|Capital da Itália
+PARIS|Cidade da Torre Eiffel
+LONDRES|Capital inglesa
+LISBOA|Capital de Portugal
+MADRI|Capital da Espanha
+TÓQUIO|Capital do Japão
+PERU|País de Machu Picchu
+CHILE|Vizinho da Argentina no Pacífico
+CUBA|Ilha de Havana
+ÍNDIA|País do Taj Mahal
+CHINA|País da Grande Muralha
+ITÁLIA|País da pizza
+RECIFE|Capital de Pernambuco
+BELÉM|Capital do Pará
+MANAUS|Capital do Amazonas
+GOIÂNIA|Capital de Goiás
+CUIABÁ|Capital de Mato Grosso
+SALVADOR|Capital da Bahia
+VITÓRIA|Capital do Espírito Santo
+CURITIBA|Capital do Paraná
+AMAZONAS|Maior rio do Brasil
+TIETÊ|Rio que corta São Paulo
+PARDO|Rio de Ribeirão Preto
+PANTANAL|Planície alagada de MT e MS
+SAMBA|Ritmo do Carnaval
+FREVO|Dança pernambucana
+VIOLÃO|Instrumento de seis cordas
+PIANO|Instrumento de teclas
+FLAUTA|Instrumento de sopro
+TAMBOR|Instrumento de percussão
+POETA|Quem escreve versos
+POEMA|Texto em versos
+VERSO|Linha de um poema
+RIMA|Som igual no fim do verso
+AUTOR|Quem escreve o livro
+ATOR|Trabalha no teatro
+PALCO|Lugar do espetáculo
+CIRCO|Tem palhaço e trapezista
+PALHAÇO|Artista do circo
+MÁGICO|Tira coelho da cartola
+ENGENHEIRO|Projeta obras
+PEDREIRO|Levanta paredes
+TIJOLO|Bloco da parede
+CIMENTO|Pó da argamassa
+CONCRETO|Cimento, areia, brita e água
+VIGA|Peça horizontal da estrutura
+PILAR|Coluna de sustentação
+ESTRADA|Via entre cidades
+PONTE|Atravessa o rio
+TÚNEL|Passagem subterrânea
+ASFALTO|Pavimento preto
+PLACA|Sinal de trânsito
+SEMÁFORO|Farol de trânsito
+PEDÁGIO|Taxa da rodovia
+VIADUTO|Ponte sobre outra via
+METRÔ|Trem subterrâneo
+ÔNIBUS|Transporte coletivo
+MOTO|Veículo de duas rodas
+BICICLETA|Anda com pedais
+PNEU|Borracha da roda
+VOLANTE|Direção do carro
+MOTOR|Coração do carro
+GASOLINA|Combustível do carro
+ETANOL|Álcool combustível
+ÓLEO|Lubrificante do motor
+ÍMÃ|Atrai o ferro
+BÚSSOLA|Aponta o norte
+MAPA|Desenho do território
+NORTE|Oposto ao sul
+LESTE|Onde nasce o sol
+OESTE|Onde o sol se põe
+SUL|Oposto ao norte
+ÁTOMO|Menor parte do elemento
+CÉLULA|Unidade da vida
+OXIGÊNIO|Gás que respiramos
+CARBONO|Elemento do diamante
+PLANETA|Marte é um
+MARTE|Planeta vermelho
+VÊNUS|Estrela-d'alva
+SATURNO|Planeta dos anéis
+ESTRELA|Brilha no céu à noite
+COMETA|Astro com cauda
+ECLIPSE|Sol encoberto pela Lua
+SOMA|Adição
+NÚMERO|Algarismo
+ZERO|Nada, em número
+DEZ|Dobro de cinco
+CEM|Dez dezenas
+MIL|Dez centenas
+METRO|Unidade de comprimento
+LITRO|Unidade de volume
+QUILO|Mil gramas
+GRAU|Medida de temperatura
+HISTÓRIA|Matéria do passado
+GEOGRAFIA|Estudo da Terra
+JUIZ|Apita o jogo
+LEI|Norma jurídica
+VOTO|Escolha na eleição
+PREFEITO|Governa a cidade
+IGREJA|Templo cristão
+PADRE|Celebra a missa
+MISSA|Celebração católica
+ANJO|Mensageiro de Deus
+SANTO|Pessoa canonizada
+TERÇO|Reza com contas
+ORAÇÃO|Prece
+HERÓI|Salva o dia
+TESOURO|Riqueza escondida
+PIRATA|Tem perna de pau e tapa-olho
+CASTELO|Morada do rei
+DRAGÃO|Monstro que solta fogo
+BRUXA|Voa na vassoura
+ESPELHO|Reflete a imagem
+TESOURA|Corta papel
+AGULHA|Costura com linha
+LINHA|Fio de costura
+BOTÃO|Fecha a camisa
+ZÍPER|Fecho de correr
+TOALHA|Seca o corpo
+SABÃO|Lava as mãos
+ESCOVA|Limpa os dentes
+PENTE|Arruma o cabelo
+FARMÁCIA|Vende remédios
+REMÉDIO|Trata a doença
+VACINA|Previne doenças
+FEBRE|Temperatura alta do corpo
+GRIPE|Doença com espirros
+SONO|Vontade de dormir
+SONHO|Imagens enquanto se dorme
+PREGUIÇA|Animal lento das árvores
+CORAGEM|Falta de medo
+MEDO|Sentimento diante do perigo
+SAUDADE|Falta de quem está longe
+ALEGRIA|Contentamento
+CIÚME|Sentimento de posse
+ONÇA|Felino brasileiro pintado
+ARARA|Ave colorida de bico curvo
+TUCANO|Ave de bico enorme
+JACARÉ|Réptil dos rios
+CAPIVARA|Maior roedor do mundo
+GIRAFA|Animal de pescoço longo
+CAMELO|Animal com corcovas
+POLVO|Tem oito tentáculos
+TUBARÃO|Peixe predador do mar
+GOLFINHO|Mamífero marinho esperto
+CORUJA|Ave noturna
+ÁGUIA|Ave de rapina
+PAVÃO|Ave de cauda vistosa
+CISNE|Ave branca do lago
+GAIVOTA|Ave do litoral
+CANOA|Barco a remo
+REMO|Movimenta o barco
+ÂNCORA|Prende o navio
+FAROL|Guia os navios à noite
+PORTO|Onde atracam os navios
+VELEIRO|Barco movido pelo vento
+ALUGUEL|Pago pelo inquilino
+RECIBO|Comprova o pagamento
+BOLETO|Documento de cobrança
+NOTA|Valor da prova ou dinheiro
+PRAZO|Tempo para entregar
+AGENDA|Caderno de compromissos
+REUNIÃO|Encontro de trabalho
+CHEFE|Quem comanda a equipe
+SALÁRIO|Pagamento do mês
+FÉRIAS|Descanso anual
+`;
+const CW_HARD=`
+ARA|Altar de sacrifícios
+OCA|Cabana indígena
+EMA|Ave pernalta brasileira
+ANU|Pássaro preto do campo
+IARA|Mãe-d'água do folclore
+SACI|Tem uma perna só
+CURUPIRA|Tem os pés virados
+BOITATÁ|Cobra de fogo do folclore
+IPÊ|Árvore de flores amarelas
+OXALÁ|Tomara!
+ÉDEN|Paraíso terrestre
+ÍRIS|Parte colorida do olho
+ÉTER|Anestésico antigo
+ÁTRIO|Saguão de entrada
+ÓBVIO|Evidente
+ÁPICE|O ponto mais alto
+ÉGIDE|Proteção, amparo
+ÍNTEGRO|Honesto, reto
+ÁRDUO|Difícil, penoso
+ÉBRIO|Bêbado
+ÓCIO|Folga, lazer
+ÚMIDO|Levemente molhado
+OÁSIS|Água no deserto
+ATOL|Ilha de coral
+ISTMO|Faixa de terra entre mares
+DELTA|Foz em leque
+FOZ|Onde o rio desemboca
+ESTUÁRIO|Foz em forma de funil
+ACRE|Estado de Rio Branco
+AMAPÁ|Estado de Macapá
+RORAIMA|Estado de Boa Vista
+TOCANTINS|Estado de Palmas
+SERGIPE|Estado de Aracaju
+ALAGOAS|Estado de Maceió
+PIAUÍ|Estado de Teresina
+NILO|Rio do Egito
+ANDES|Cordilheira sul-americana
+ALPES|Cordilheira europeia
+URANO|Sétimo planeta
+NETUNO|Deus romano do mar
+ZEUS|Deus grego supremo
+ODIN|Deus nórdico
+EROS|Deus grego do amor
+HERA|Esposa de Zeus
+ATENA|Deusa grega da sabedoria
+TROIA|Cidade do cavalo de madeira
+ODISSEIA|Poema de Homero
+HOMERO|Poeta da Ilíada
+ÉPICO|Heroico, grandioso
+SONETO|Poema de 14 versos
+ODE|Poema lírico de louvor
+LIRA|Harpa grega antiga
+OBOÉ|Sopro de palheta dupla
+TUBA|Sopro de som grave
+HARPA|Instrumento de cordas dos anjos
+ÓPERA|Teatro cantado
+ÁRIA|Canto solo na ópera
+TENOR|Voz masculina aguda
+OLARIA|Fábrica de tijolos
+ARGILA|Barro da cerâmica
+TALUDE|Inclinação do aterro
+ATERRO|Elevação de terra
+ESTACA|Peça cravada na fundação
+SAPATA|Fundação rasa
+LAJE|Placa de concreto
+REBOCO|Revestimento da parede
+PRUMO|Verifica a vertical
+NÍVEL|Verifica a horizontal
+TEODOLITO|Mede ângulos na topografia
+GABARITO|Modelo, padrão
+ÁLGEBRA|Matemática com letras
+ÂNGULO|Abertura entre duas retas
+RAIO|Metade do diâmetro
+ARESTA|Encontro de duas faces
+VÉRTICE|Ponto onde lados se encontram
+ELIPSE|Círculo achatado
+PRISMA|Decompõe a luz
+OSSO|Peça do esqueleto
+FÊMUR|Osso da coxa
+TÍBIA|Osso da canela
+RIM|Filtra o sangue
+FÍGADO|Maior glândula do corpo
+AORTA|Maior artéria
+NUCA|Parte de trás do pescoço
+AXILA|Sovaco
+ÍMPAR|Que não é par
+DÍZIMO|Décima parte
+ESCAMBO|Troca sem dinheiro
+ÉTICA|Estudo da moral
+ÍDOLO|Pessoa idolatrada
+ÊXODO|Saída em massa
+ELO|Anel da corrente
+ÔNIX|Pedra semipreciosa negra
+RUBI|Pedra preciosa vermelha
+JADE|Pedra verde oriental
+OPALA|Pedra de brilho furta-cor
+ÂMBAR|Resina fóssil
+ESMERALDA|Pedra preciosa verde
+ARREBOL|Vermelhidão do pôr do sol
+AURORA|Claridade antes do sol nascer
+OCASO|Pôr do sol
+ALVORADA|Amanhecer
+ORVALHO|Gotas da madrugada
+GEADA|Orvalho congelado
+BRUMA|Névoa
+ESTIO|Verão
+NÉCTAR|Bebida dos deuses
+ÂNFORA|Vaso grego de duas alças
+ÍCONE|Imagem sacra
+ARAUTO|Mensageiro
+ÁRBITRO|Juiz da partida
+XADREZ|Jogo do rei e da rainha
+DAMA|Rainha no xadrez
+TORRE|Peça que anda em linha reta
+BISPO|Peça que anda na diagonal
+XEQUE|Ameaça ao rei
+MATE|Chimarrão
+GNU|Antílope africano
+IAQUE|Boi do Tibete
+LHAMA|Camelídeo dos Andes
+ALCE|Cervo de grandes chifres
+LINCE|Felino de visão aguda
+HIENA|Animal que parece rir
+CORVO|Ave preta agourenta
+ÍBIS|Ave sagrada do Egito
+GARÇA|Ave pernalta branca
+SIRI|Crustáceo de praia
+OSTRA|Produz pérola
+PÉROLA|Joia da ostra
+ARRAIA|Peixe achatado
+ENGUIA|Peixe em forma de cobra
+SÁBIO|Pessoa de muito saber
+ERUDITO|Muito culto
+EDITAL|Aviso oficial público
+LICITAÇÃO|Concorrência pública
+ALVARÁ|Licença oficial
+ÓRGÃO|Repartição pública
+EMENTA|Resumo de lei
+DECRETO|Ato do governo
+ESTATUTO|Regulamento
+OUTORGA|Concessão, permissão
+AVAL|Garantia, apoio
+ÔNUS|Encargo, peso
+ÁGIO|Lucro na troca
+ERA|Época
+ASNO|Burro
+ARAR|Lavrar a terra
+ATA|Registro da reunião
+OVA|Ovos de peixe
+RÃ|Anfíbio comestível
+SOÁ|Soar
+ÍMÃS|Atraem metais
+URNA|Recebe os votos
+ÉPOCA|Período de tempo
+EON|Eternidade
+ALA|Fileira, flanco
+ARAME|Fio de metal
+ROCA|Fiava a lã
+TEAR|Máquina de tecer
+`;
+
+// ===================== TEMAS DO CAÇA-PALAVRAS =====================
+const WS_THEMES={
+'Frutas':['ABACATE','ABACAXI','AMEIXA','BANANA','CAJU','CEREJA','COCO','FIGO','GOIABA','JABUTICABA','KIWI','LARANJA','LIMÃO','MAÇÃ','MAMÃO','MANGA','MARACUJÁ','MELANCIA','MELÃO','MORANGO','PERA','PÊSSEGO','PITANGA','TANGERINA','UVA','ACEROLA','CARAMBOLA','GRAVIOLA'],
+'Animais':['CACHORRO','GATO','CAVALO','ELEFANTE','GIRAFA','LEÃO','TIGRE','ZEBRA','MACACO','COELHO','TARTARUGA','JACARÉ','CAPIVARA','TUCANO','ARARA','PAPAGAIO','CORUJA','BALEIA','GOLFINHO','TUBARÃO','POLVO','ONÇA','LOBO','RAPOSA','URSO','CAMELO','PINGUIM','ESQUILO'],
+'Países':['BRASIL','ARGENTINA','CHILE','PERU','URUGUAI','PARAGUAI','BOLÍVIA','COLÔMBIA','MÉXICO','CANADÁ','PORTUGAL','ESPANHA','FRANÇA','ITÁLIA','ALEMANHA','JAPÃO','CHINA','ÍNDIA','EGITO','GRÉCIA','RÚSSIA','AUSTRÁLIA','MARROCOS','HOLANDA','SUÉCIA','NORUEGA','IRLANDA','ANGOLA'],
+'Cidades de SP':['RIBEIRÃO PRETO','CAMPINAS','SANTOS','SOROCABA','FRANCA','BAURU','MARÍLIA','ARARAQUARA','SERTÃOZINHO','JABOTICABAL','BARRETOS','BEBEDOURO','PIRACICABA','LIMEIRA','JUNDIAÍ','GUARUJÁ','UBATUBA','TAUBATÉ','BOTUCATU','BATATAIS','CRAVINHOS','SÃO CARLOS','AMERICANA','OSASCO','GUARULHOS','ATIBAIA','ITU','JAÚ'],
+'Profissões':['ENGENHEIRO','MÉDICO','ADVOGADO','PROFESSOR','DENTISTA','PEDREIRO','ELETRICISTA','ENCANADOR','MOTORISTA','COZINHEIRO','PADEIRO','CARPINTEIRO','PINTOR','BOMBEIRO','POLICIAL','ENFERMEIRO','ARQUITETO','CONTADOR','JORNALISTA','CARTEIRO','VETERINÁRIO','PILOTO','MECÂNICO','JARDINEIRO','GARÇOM','BARBEIRO','TOPÓGRAFO','ESCRITOR'],
+'Corpo humano':['CABEÇA','CABELO','TESTA','OLHO','NARIZ','BOCA','ORELHA','PESCOÇO','OMBRO','BRAÇO','COTOVELO','MÃO','DEDO','UNHA','PEITO','BARRIGA','UMBIGO','PERNA','JOELHO','CANELA','TORNOZELO','CALCANHAR','CORAÇÃO','PULMÃO','ESTÔMAGO','FÍGADO','CÉREBRO','COSTELA'],
+'Cozinha':['PANELA','FRIGIDEIRA','CONCHA','ESPÁTULA','PRATO','COPO','XÍCARA','TALHER','GARFO','FACA','COLHER','FOGÃO','FORNO','GELADEIRA','BATEDEIRA','CHALEIRA','BULE','PENEIRA','RALADOR','TÁBUA','ESCORREDOR','PIA','TOALHA','AVENTAL','TIGELA','TRAVESSA','LIQUIDIFICADOR','JARRA'],
+'Esportes':['FUTEBOL','VÔLEI','BASQUETE','HANDEBOL','TÊNIS','NATAÇÃO','ATLETISMO','CICLISMO','BOXE','JUDÔ','KARATÊ','SURFE','SKATE','GOLFE','XADREZ','REMO','VELA','CANOAGEM','ESGRIMA','GINÁSTICA','HIPISMO','MARATONA','POLO','RUGBY','BEISEBOL','FUTSAL','PETECA','CORRIDA'],
+'Obras e Engenharia':['CONCRETO','CIMENTO','ARGAMASSA','TIJOLO','BLOCO','VIGA','PILAR','LAJE','SAPATA','ESTACA','FUNDAÇÃO','ARMADURA','VERGALHÃO','FÔRMA','ANDAIME','BETONEIRA','ESCAVADEIRA','TRATOR','ASFALTO','PAVIMENTO','ATERRO','TALUDE','DRENAGEM','BUEIRO','SARJETA','MEIO FIO','TOPOGRAFIA','PROJETO'],
+'Rodovia e Trânsito':['RODOVIA','ESTRADA','PISTA','ACOSTAMENTO','CANTEIRO','DEFENSA','PLACA','FAIXA','TACHA','SEMÁFORO','RADAR','PEDÁGIO','VIADUTO','PONTE','TÚNEL','TREVO','ROTATÓRIA','RETORNO','CURVA','LOMBADA','BALIZADOR','SINALIZAÇÃO','ODÔMETRO','QUILÔMETRO','MARCO','BARREIRA','CONE','MOTORISTA'],
+'Natureza':['MONTANHA','FLORESTA','CACHOEIRA','RIO','LAGO','MAR','PRAIA','ILHA','VULCÃO','DESERTO','OCEANO','CAVERNA','VALE','PLANÍCIE','SERRA','PANTANAL','CERRADO','CAATINGA','MANGUE','NUVEM','CHUVA','VENTO','TROVÃO','RELÂMPAGO','ARCO ÍRIS','NEBLINA','GEADA','ORVALHO'],
+'Cores':['AMARELO','AZUL','VERMELHO','VERDE','LARANJA','ROXO','ROSA','PRETO','BRANCO','CINZA','MARROM','BEGE','VIOLETA','LILÁS','DOURADO','PRATEADO','TURQUESA','ANIL','CARMIM','ESCARLATE','CREME','CORAL','VINHO','OCRE','SALMÃO','MAGENTA','CIANO','GRAFITE'],
+'Instrumentos musicais':['VIOLÃO','GUITARRA','PIANO','TECLADO','BATERIA','FLAUTA','SAXOFONE','TROMPETE','TROMBONE','VIOLINO','VIOLONCELO','CONTRABAIXO','HARPA','SANFONA','ACORDEOM','PANDEIRO','CAVAQUINHO','BANDOLIM','BERIMBAU','TAMBOR','CUÍCA','TRIÂNGULO','XILOFONE','GAITA','CLARINETE','OBOÉ','TUBA','UKULELE'],
+'Capitais do Brasil':['BRASÍLIA','SÃO PAULO','SALVADOR','FORTALEZA','RECIFE','MANAUS','BELÉM','CURITIBA','PORTO ALEGRE','GOIÂNIA','CUIABÁ','CAMPO GRANDE','VITÓRIA','NATAL','JOÃO PESSOA','MACEIÓ','ARACAJU','TERESINA','SÃO LUÍS','PALMAS','MACAPÁ','BOA VISTA','RIO BRANCO','PORTO VELHO','RIO DE JANEIRO','BELO HORIZONTE','FLORIANÓPOLIS'],
+'Na escola':['CADERNO','LÁPIS','BORRACHA','CANETA','RÉGUA','APONTADOR','MOCHILA','ESTOJO','COLA','TESOURA','LIVRO','QUADRO','GIZ','CARTEIRA','PROFESSOR','ALUNO','RECREIO','PROVA','NOTA','LIÇÃO','TAREFA','MERENDA','UNIFORME','DIRETOR','BIBLIOTECA','DICIONÁRIO','COMPASSO','CALCULADORA'],
+'Comidas brasileiras':['FEIJOADA','COXINHA','PASTEL','BRIGADEIRO','PAMONHA','CURAU','TAPIOCA','ACARAJÉ','MOQUECA','VATAPÁ','PÃO DE QUEIJO','FAROFA','QUINDIM','CANJICA','PAÇOCA','ESFIHA','PICANHA','BAIÃO','CUSCUZ','BOLINHO','EMPADA','MANDIOCA','POLENTA','BEIJINHO','GOIABADA','RAPADURA','CHURRASCO','VIRADO']
+};
+
+// ===================== RNG =====================
+function hashStr(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19;}h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return (h^h>>>16)>>>0;}
+function mkRng(seed){let a=seed>>>0;return function(){a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function shuffle(arr,rng){for(let i=arr.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));const x=arr[i];arr[i]=arr[j];arr[j]=x;}return arr;}
+const POP=new Uint8Array(1024);for(let i=1;i<1024;i++)POP[i]=POP[i>>1]+(i&1);
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z]/g,'');
+
+// ===================== SUDOKU =====================
+const SVAR={
+  classic:{name:'Clássico 9×9',desc:'O tradicional: 1 a 9 em cada linha, coluna e bloco',N:9},
+  mini4:{name:'Mini 4×4',desc:'Rapidinho, ótimo para aquecer',N:4},
+  mini6:{name:'Mini 6×6',desc:'Grade 6×6 com blocos de 2×3',N:6},
+  diag:{name:'Diagonal (X)',desc:'As duas diagonais também têm 1 a 9',N:9,diag:true},
+  jigsaw:{name:'Irregular',desc:'Blocos com formatos diferentes',N:9,jigsaw:true},
+  killer:{name:'Killer (somas)',desc:'Gaiolas tracejadas mostram a soma dos números',N:9,killer:true}
+};
+const SORDER=['classic','mini4','mini6','diag','jigsaw','killer'];
+function boxDims(N){return N===4?[2,2]:N===6?[2,3]:[3,3];}
+function stdRegions(N){const[br,bc]=boxDims(N);const reg=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)reg.push(Math.floor(r/br)*(N/bc)+Math.floor(c/bc));return reg;}
+function nb4(i,N){const r=Math.floor(i/N),c=i%N,o=[];if(r>0)o.push(i-N);if(r<N-1)o.push(i+N);if(c>0)o.push(i-1);if(c<N-1)o.push(i+1);return o;}
+function contiguous(reg,N,id){let first=-1,total=0;for(let i=0;i<N*N;i++)if(reg[i]===id){total++;if(first<0)first=i;}if(first<0)return false;const seen=new Set([first]),st=[first];while(st.length){const x=st.pop();for(const y of nb4(x,N))if(reg[y]===id&&!seen.has(y)){seen.add(y);st.push(y);}}return seen.size===total;}
+function jigsawRegions(N,rng){const reg=stdRegions(N);let ok=0,tries=0;
+  while(ok<N*N*2&&tries<30000){tries++;const a=Math.floor(rng()*N*N);const nb=nb4(a,N).filter(b=>reg[b]!==reg[a]);if(!nb.length)continue;
+    const b=nb[Math.floor(rng()*nb.length)];const A=reg[a],B=reg[b];const xs=[];
+    for(let i=0;i<N*N;i++)if(reg[i]===B&&nb4(i,N).some(j=>reg[j]===A&&j!==a))xs.push(i);
+    if(!xs.length)continue;const x=xs[Math.floor(rng()*xs.length)];
+    reg[a]=B;reg[x]=A;if(contiguous(reg,N,A)&&contiguous(reg,N,B))ok++;else{reg[a]=A;reg[x]=B;}}
+  return reg;}
+function buildStruct(N,reg,diag){const units=[];
+  for(let r=0;r<N;r++){const u=[];for(let c=0;c<N;c++)u.push(r*N+c);units.push(u);}
+  for(let c=0;c<N;c++){const u=[];for(let r=0;r<N;r++)u.push(r*N+c);units.push(u);}
+  for(let k=0;k<N;k++){const u=[];for(let i=0;i<N*N;i++)if(reg[i]===k)u.push(i);units.push(u);}
+  if(diag){const d1=[],d2=[];for(let i=0;i<N;i++){d1.push(i*N+i);d2.push(i*N+(N-1-i));}units.push(d1,d2);}
+  const cellUnits=Array.from({length:N*N},()=>[]);units.forEach((u,ui)=>u.forEach(c=>cellUnits[c].push(ui)));
+  return{N,reg,diag:!!diag,units,cellUnits};}
+function solveSudoku(S,grid,opts){
+  const N=S.N,NN=N*N,full=((1<<(N+1))-1)&~1;const g=grid.slice();const um=new Int32Array(S.units.length);const cu=S.cellUnits;
+  for(let i=0;i<NN;i++)if(g[i]){const b=1<<g[i];for(const u of cu[i]){if(um[u]&b)return{count:0};um[u]|=b;}}
+  const cg=opts.cages;let cageOf,csum,cused,cempty;
+  if(cg){cageOf=new Int16Array(NN);csum=new Int32Array(cg.length);cused=new Int32Array(cg.length);cempty=new Int32Array(cg.length);
+    cg.forEach((k,ki)=>{for(const c of k.cells){cageOf[c]=ki;if(g[c]){csum[ki]+=g[c];cused[ki]|=1<<g[c];}else cempty[ki]++;}});}
+  const limit=opts.limit||2,nodeLimit=opts.nodeLimit||1e6,rng=opts.rng;let count=0,nodes=0,sol=null,aborted=false;
+  function cageMask(ki){const left=cg[ki].sum-csum[ki],e=cempty[ki];
+    if(e===1)return(left>=1&&left<=N&&!(cused[ki]&(1<<left)))?(1<<left):0;
+    const av=[];for(let v=1;v<=N;v++)if(!(cused[ki]&(1<<v)))av.push(v);let m=0;
+    for(const v of av){const rest=left-v;if(rest<=0)continue;let mn=0,c1=0;for(let i=0;i<av.length&&c1<e-1;i++)if(av[i]!==v){mn+=av[i];c1++;}
+      if(c1<e-1)continue;let mx=0,c2=0;for(let i=av.length-1;i>=0&&c2<e-1;i--)if(av[i]!==v){mx+=av[i];c2++;}if(rest>=mn&&rest<=mx)m|=1<<v;}
+    return m;}
+  function rec(){if(aborted)return;if(++nodes>nodeLimit){aborted=true;return;}
+    let best=-1,bm=0,bc=99;const cm=cg?new Int32Array(cg.length).fill(-1):null;
+    for(let i=0;i<NN;i++){if(g[i])continue;let m=full;for(const u of cu[i])m&=~um[u];
+      if(cg){const ki=cageOf[i];if(cm[ki]<0)cm[ki]=cageMask(ki);m&=cm[ki];}
+      const p=POP[m];if(p<bc){bc=p;best=i;bm=m;if(p===0)return;if(p===1)break;}}
+    if(best<0){count++;if(!sol)sol=g.slice();return;}
+    const vals=[];for(let v=1;v<=N;v++)if(bm&(1<<v))vals.push(v);if(rng)shuffle(vals,rng);
+    for(const v of vals){const b=1<<v;g[best]=v;for(const u of cu[best])um[u]|=b;let ki=0;if(cg){ki=cageOf[best];csum[ki]+=v;cused[ki]|=b;cempty[ki]--;}
+      rec();
+      g[best]=0;for(const u of cu[best])um[u]&=~b;if(cg){csum[ki]-=v;cused[ki]&=~b;cempty[ki]++;}
+      if(count>=limit||aborted)return;}}
+  rec();return{count,sol,aborted};}
+function singlesSolvable(S,grid){const N=S.N,NN=N*N,full=((1<<(N+1))-1)&~1;const g=grid.slice();const um=new Int32Array(S.units.length);
+  for(let i=0;i<NN;i++)if(g[i])for(const u of S.cellUnits[i])um[u]|=1<<g[i];
+  let empty=0;for(let i=0;i<NN;i++)if(!g[i])empty++;let progress=true;
+  const cand=i=>{let m=full;for(const u of S.cellUnits[i])m&=~um[u];return m;};
+  const place=(i,v)=>{g[i]=v;for(const u of S.cellUnits[i])um[u]|=1<<v;empty--;progress=true;};
+  while(empty>0&&progress){progress=false;
+    for(let i=0;i<NN;i++)if(!g[i]){const m=cand(i);if(!m)return false;if(POP[m]===1)place(i,31-Math.clz32(m));}
+    for(let ui=0;ui<S.units.length;ui++){const u=S.units[ui];for(let v=1;v<=N;v++){const b=1<<v;if(um[ui]&b)continue;let pos=-1,n=0;
+      for(const c of u)if(!g[c]&&(cand(c)&b)){n++;pos=c;if(n>1)break;}if(n===0)return false;if(n===1)place(pos,v);}}}
+  return empty===0;}
+function makeCages(N,sol,rng,minS,maxS){const NN=N*N;const cageOf=new Int16Array(NN).fill(-1);const cages=[];const order=shuffle([...Array(NN).keys()],rng);
+  for(const s of order){if(cageOf[s]>=0)continue;const target=minS+Math.floor(rng()*(maxS-minS+1));const cells=[s];let used=1<<sol[s];cageOf[s]=cages.length;
+    while(cells.length<target){const fr=[];for(const c of cells)for(const n of nb4(c,N))if(cageOf[n]<0&&!(used&(1<<sol[n]))&&!fr.includes(n))fr.push(n);
+      if(!fr.length)break;const n=fr[Math.floor(rng()*fr.length)];cells.push(n);cageOf[n]=cages.length;used|=1<<sol[n];}
+    cages.push({cells});}
+  for(let ki=0;ki<cages.length;ki++){const k=cages[ki];if(k.cells.length!==1)continue;const c=k.cells[0];
+    const op=nb4(c,N).map(n=>cageOf[n]).filter(kj=>kj!==ki&&cages[kj].cells.length>1&&cages[kj].cells.length<6&&!cages[kj].cells.some(x=>sol[x]===sol[c]));
+    if(op.length&&rng()<0.85){const kj=op[Math.floor(rng()*op.length)];cages[kj].cells.push(c);cageOf[c]=kj;k.cells=[];}}
+  return cages.filter(k=>k.cells.length).map(k=>{const cells=k.cells.slice().sort((a,b)=>a-b);return{cells,sum:cells.reduce((s,c)=>s+sol[c],0)};});}
+// alvo de números iniciais por nível [fácil, médio, difícil(0 = mínimo possível)]
+const STARGET={classic:[38,30,0],mini4:[9,6,0],mini6:[20,14,0],diag:[34,28,0],jigsaw:[36,29,0],killer:[24,10,0]};
+function genSudoku(variant,level,num){const V=SVAR[variant];const N=V.N,NN=N*N;const rng=mkRng(hashStr('sdk|'+variant+'|'+level+'|'+num));
+  let S,sol=null;
+  for(let t=0;t<200&&!sol;t++){const reg=V.jigsaw?jigsawRegions(N,rng):stdRegions(N);S=buildStruct(N,reg,V.diag);
+    const r=solveSudoku(S,new Array(NN).fill(0),{limit:1,nodeLimit:V.jigsaw?3000:50000,rng});if(r.sol)sol=r.sol;}
+  let cages=null;if(V.killer)cages=makeCages(N,sol,rng,2,level===0?3:level===1?4:5);
+  const target=STARGET[variant][level];const giv=sol.slice();let cnt=NN;
+  const sym=!V.killer;const order=shuffle([...Array(NN).keys()],rng);const needSingles=level<2&&!V.killer;
+  for(const i of order){if(cnt<=target)break;if(!giv[i])continue;const j=NN-1-i;const grp=sym&&j!==i&&giv[j]?[i,j]:[i];const save=grp.map(k=>giv[k]);grp.forEach(k=>giv[k]=0);
+    const r=solveSudoku(S,giv,{limit:2,nodeLimit:V.killer?60000:60000,cages});let ok=r.count===1&&!r.aborted;if(ok&&needSingles)ok=singlesSolvable(S,giv);
+    if(ok)cnt-=grp.length;else grp.forEach((k,x)=>giv[k]=save[x]);}
+  return{variant,N,reg:S.reg,diag:S.diag,cages,sol,giv};}
+
+// ===================== PALAVRAS CRUZADAS =====================
+let CW_BANK=null;
+function cwBank(){if(CW_BANK)return CW_BANK;CW_BANK=[];const seen=new Set();
+  [CW_EASY,CW_MED,CW_HARD].forEach((txt,l)=>txt.trim().split('\n').forEach(line=>{const p=line.split('|');if(p.length<2)return;const w=norm(p[0]);if(w.length<2||seen.has(w))return;seen.add(w);CW_BANK.push({w,c:p[1].trim(),l});}));
+  return CW_BANK;}
+function buildCross(S,pool,rng){const NN=S*S;const type=new Uint8Array(NN);const L=new Array(NN).fill('');const useA=new Uint8Array(NN),useD=new Uint8Array(NN);const clues={};const words=[];
+  const idx=(r,c)=>r*S+c;const inb=(r,c)=>r>=0&&c>=0&&r<S&&c<S;
+  function check(w,r,c,d){const dr=d?1:0,dc=d?0:1,n=w.length;const pr=r-dr,pc=c-dc;if(!inb(pr,pc))return -1;const pi=idx(pr,pc);
+    if(type[pi]===1)return -1;if(type[pi]===2&&clues[pi][d?'d':'a']!=null)return -1;
+    if(!inb(r+dr*(n-1),c+dc*(n-1)))return -1;const er=r+dr*n,ec=c+dc*n;if(inb(er,ec)&&type[idx(er,ec)]===1)return -1;
+    let inter=0;for(let k=0;k<n;k++){const rr=r+dr*k,cc=c+dc*k,i=idx(rr,cc);if(type[i]===2)return -1;
+      if(type[i]===1){if(L[i]!==w[k])return -1;if(d?useD[i]:useA[i])return -1;inter++;}
+      else{const a1=rr+dc,b1=cc+dr,a2=rr-dc,b2=cc-dr;if(inb(a1,b1)&&type[idx(a1,b1)]===1)return -1;if(inb(a2,b2)&&type[idx(a2,b2)]===1)return -1;}}
+    if(inter===n)return -1;return inter;}
+  function place(o,r,c,d){const dr=d?1:0,dc=d?0:1;const pi=idx(r-dr,c-dc);type[pi]=2;clues[pi]=clues[pi]||{};clues[pi][d?'d':'a']=words.length;const cells=[];
+    for(let k=0;k<o.w.length;k++){const i=idx(r+dr*k,c+dc*k);type[i]=1;L[i]=o.w[k];if(d)useD[i]=1;else useA[i]=1;cells.push(i);}
+    words.push({w:o.w,clue:o.c,d,clueCell:pi,cells});}
+  const used=new Set();
+  let first=pool.find(x=>x.w.length>=S-3&&x.w.length<=S-1)||pool[0];
+  const r0=1+Math.floor(rng()*Math.max(1,S-2));place(first,Math.min(r0,S-1),1,0);used.add(first.w);
+  for(let pass=0;pass<3;pass++){for(const o of pool){if(used.has(o.w))continue;let best=null,bs=-1;
+      for(let d=0;d<2;d++)for(let r=0;r<S;r++)for(let c=0;c<S;c++){const s=check(o.w,r,c,d);if(s<1)continue;const sc=s*10+o.w.length+rng()*3;if(sc>bs){bs=sc;best=[r,c,d];}}
+      if(best){place(o,best[0],best[1],best[2]);used.add(o.w);}}}
+  let filled=0;for(let i=0;i<NN;i++)if(type[i])filled++;
+  return{S,type:Array.from(type),let:L,clues,words,filled};}
+function genCross(level,num){const rng=mkRng(hashStr('cw|'+level+'|'+num));const S=[9,11,13][level];const bank=cwBank();
+  const mine=shuffle(bank.filter(w=>w.l===level&&w.w.length<=S-1),rng);const lower=shuffle(bank.filter(w=>w.l<level&&w.w.length<=S-1),rng);
+  const pool=mine.concat(lower);let best=null;
+  for(let a=0;a<6;a++){const p=a===0?pool:shuffle(mine.slice(),rng).concat(shuffle(lower.slice(),rng));const res=buildCross(S,p,rng);if(!best||res.filled>best.filled)best=res;}
+  return best;}
+
+// ===================== CAÇA-PALAVRAS =====================
+const WS_FREQ='AAAAAAAAAAAAEEEEEEEEEEEOOOOOOOOOSSSSSSRRRRRRIIIIIINNNNNDDDDDMMMMMUUUUTTTTCCCCLLLPPPVVGGHQBFZJX';
+function genWS(level,num){const rng=mkRng(hashStr('ws|'+level+'|'+num));const S=[10,12,15][level];const nW=[8,12,16][level];
+  const themes=Object.keys(WS_THEMES);const theme=themes[Math.floor(rng()*themes.length)];
+  const D=level===0?[[0,1],[1,0]]:level===1?[[0,1],[1,0],[1,1],[-1,1]]:[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]];
+  const list=shuffle(WS_THEMES[theme].map(x=>({show:x,w:norm(x)})).filter(x=>x.w.length>=3&&x.w.length<=S),rng);
+  const g=new Array(S*S).fill('');const words=[];
+  for(const it of list){if(words.length>=nW)break;const w=it.w;let placed=false;
+    for(let t=0;t<300&&!placed;t++){const[dr,dc]=D[Math.floor(rng()*D.length)];const r=Math.floor(rng()*S),c=Math.floor(rng()*S);
+      const er=r+dr*(w.length-1),ec=c+dc*(w.length-1);if(er<0||er>=S||ec<0||ec>=S)continue;let ok=true;
+      for(let k=0;k<w.length;k++){const ch=g[(r+dr*k)*S+c+dc*k];if(ch&&ch!==w[k]){ok=false;break;}}
+      if(!ok)continue;for(let k=0;k<w.length;k++)g[(r+dr*k)*S+c+dc*k]=w[k];words.push({w,show:it.show,r,c,dr,dc});placed=true;}}
+  for(let i=0;i<g.length;i++)if(!g[i])g[i]=WS_FREQ[Math.floor(rng()*WS_FREQ.length)];
+  words.sort((a,b)=>a.show.localeCompare(b.show,'pt'));
+  return{S,theme,grid:g,words};}
+
+// ===================== UI =====================
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const LV=['Fácil','Médio','Difícil'];
+const APP_VERSION='__APP_VERSION__';// trocado pela versão real (1.0.N) quando o APK é gerado
+const VER=APP_VERSION.indexOf('__')===0?'1.0 (prévia web)':APP_VERSION;
+const GNAME={sudoku:'Sudoku',cross:'Palavras Cruzadas',ws:'Caça-Palavras'};
+const store={d:{done:{},prog:{},set:{theme:'dark',autoerr:false},last:null},
+  load(){try{const s=localStorage.getItem('dvalogic1');if(s){const o=JSON.parse(s);this.d.done=o.done||{};this.d.prog=o.prog||{};this.d.set=Object.assign(this.d.set,o.set||{});this.d.last=o.last||null;}}catch(e){}},
+  save(){try{localStorage.setItem('dvalogic1',JSON.stringify(this.d));}catch(e){}}};
+store.load();
+function applyTheme(){document.body.classList.toggle('light',store.d.set.theme==='light');}
+applyTheme();
+let cleanupFns=[];function cleanup(){const f=cleanupFns;cleanupFns=[];f.forEach(x=>{try{x()}catch(e){}});}
+const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const fmtT=t=>{const h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=t%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0');};
+const key=(g,v,l,n)=>`${g}|${v}|${l}|${n}`;
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);requestAnimationFrame(()=>t.classList.add('on'));setTimeout(()=>{t.classList.remove('on');setTimeout(()=>t.remove(),300);},1900);}
+function modal(html,btns){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="md">${html}<div class="mb"></div></div>`;const mb=o.querySelector('.mb');
+  btns.forEach(([lbl,fn,cls])=>{const b=document.createElement('button');b.className='btn '+(cls||'');b.textContent=lbl;b.onclick=()=>{o.remove();fn&&fn();};mb.appendChild(b);});
+  document.body.appendChild(o);cleanupFns.push(()=>o.remove());}
+const CACHE={};function cached(k,f){if(!CACHE[k])CACHE[k]=f();return CACHE[k];}
+function countDone(prefix){let n=0;for(const k in store.d.done)if(k.startsWith(prefix))n++;return n;}
+function descr(L){return GNAME[L.g]+(L.g==='sudoku'?' '+SVAR[L.v].name:'')+' · '+LV[L.l]+' · nº '+L.n;}
+
+// ---------- navegação (o botão voltar do Android também funciona) ----------
+const stack=[];
+let EMB=true;try{EMB=window.self!==window.top||/DVALogicApp/.test(navigator.userAgent);}catch(e){}
+function go(fn,...a){stack.push([fn,a]);if(!EMB)try{history.pushState({n:stack.length},'');}catch(e){}cleanup();fn(...a);scrollTo(0,0);}
+function replaceScreen(fn,...a){stack[stack.length-1]=[fn,a];cleanup();fn(...a);}
+function popScreen(){if(stack.length>1){stack.pop();cleanup();const[fn,a]=stack[stack.length-1];fn(...a);}}
+function goBack(){if(stack.length<=1)return;if(EMB)popScreen();else history.back();}
+addEventListener('popstate',()=>{if(!EMB)popScreen();});
+// botão Voltar do Android (APK): fecha a janela aberta ou volta uma tela; na tela inicial, sai do app
+window.dvaBack=()=>{const o=document.querySelector('.ov');if(o){o.remove();return true;}if(stack.length>1){popScreen();return true;}return false;};
+function shell(title,right=''){const top=stack.length<=1;
+  app.innerHTML=`<header class="hd">${top?'<span class="ib"></span>':'<button class="ib" id="bk" aria-label="Voltar">‹</button>'}<h1>${title}</h1><div class="hr">${right}</div></header><main id="main"></main>`;
+  const b=$('#bk');if(b)b.onclick=goBack;return $('#main');}
+
+const LOGO=`<svg viewBox="0 0 400 120" class="lg" aria-label="DVA Logic Games">
+<defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b8cff"/><stop offset="1" stop-color="#c06cff"/></linearGradient>
+<linearGradient id="lg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6b8b"/></linearGradient></defs>
+<rect x="6" y="6" width="108" height="108" rx="22" fill="url(#lg1)"/>
+<g stroke="rgba(255,255,255,.55)" stroke-width="2"><line x1="42" y1="18" x2="42" y2="102"/><line x1="78" y1="18" x2="78" y2="102"/><line x1="18" y1="42" x2="102" y2="42"/><line x1="18" y1="78" x2="102" y2="78"/></g>
+<g font-family="Georgia,serif" font-weight="700" text-anchor="middle" fill="#fff"><text x="27" y="36" font-size="20">D</text><text x="60" y="70" font-size="20">V</text><text x="93" y="104" font-size="20">A</text></g>
+<g font-family="system-ui,sans-serif" font-size="13" text-anchor="middle" fill="rgba(255,255,255,.8)"><text x="60" y="34">7</text><text x="93" y="34">2</text><text x="27" y="70">5</text><text x="93" y="70">9</text><text x="27" y="102">3</text><text x="60" y="102">8</text></g>
+<text x="134" y="62" font-family="system-ui,sans-serif" font-weight="800" font-size="46" fill="currentColor" letter-spacing="1">DVA <tspan fill="url(#lg2)">Logic</tspan></text>
+<text x="136" y="94" font-family="system-ui,sans-serif" font-weight="600" font-size="19" fill="currentColor" opacity=".7" letter-spacing="9.5">GAMES</text></svg>`;
+
+// ---------- telas de menu ----------
+function home(){const m=shell('','<button class="ib" id="thm" title="Tema claro/escuro">◐</button>');const lb=app.querySelector('.hd .ib');lb.outerHTML='<button class="ib inf" id="inf" title="Sobre">ⓘ</button>';$('#inf').onclick=()=>go(about);const L=store.d.last;
+  m.innerHTML=`<div class="logo">${LOGO}</div>
+  ${L?`<button class="cont" id="cont">▶&nbsp; Continuar: ${esc(descr(L))}</button>`:''}
+  <div class="cards">
+   <button class="card" data-g="sudoku"><div class="ic ic1">9</div><div><b>Sudoku</b><small>6 tipos: Clássico, Mini 4×4 e 6×6, Diagonal, Irregular e Killer</small></div><span class="dn">${countDone('sudoku|')} ✓</span></button>
+   <button class="card" data-g="cross"><div class="ic ic2">A<span>▸</span></div><div><b>Palavras Cruzadas</b><small>Estilo revista, com as dicas dentro da grade</small></div><span class="dn">${countDone('cross|')} ✓</span></button>
+   <button class="card" data-g="ws"><div class="ic ic3">Q</div><div><b>Caça-Palavras</b><small>16 temas, de frutas a obras e rodovias</small></div><span class="dn">${countDone('ws|')} ✓</span></button>
+  </div><div class="foot">DVA Logic Games · versão ${VER}<br>© DVABRAO SERVIÇOS LTDA</div>`;
+  m.querySelectorAll('.card').forEach(b=>b.onclick=()=>{const g=b.dataset.g;if(g==='sudoku')go(sudokuMenu);else go(levels,g,'-');});
+  if(L)$('#cont').onclick=()=>go(play,L.g,L.v,L.l,L.n);
+  $('#thm').onclick=()=>{store.d.set.theme=store.d.set.theme==='light'?'dark':'light';store.save();applyTheme();};}
+function about(){const m=shell('Sobre');const tot=Object.keys(store.d.done).length;
+  m.innerHTML=`<div class="logo">${LOGO}</div><div class="about">
+  <p class="ver">Versão <b>${VER}</b></p>
+  <p>Jogos de raciocínio para relaxar e exercitar a mente, com níveis Fácil, Médio e Difícil e jogos praticamente infinitos em cada nível.</p>
+  <ul><li><b>Sudoku:</b> Clássico 9×9, Mini 4×4, Mini 6×6, Diagonal (X), Irregular e Killer (somas)</li><li><b>Palavras Cruzadas:</b> estilo revista, com as dicas dentro da grade</li><li><b>Caça-Palavras:</b> 16 temas</li></ul>
+  <p>Jogos resolvidos até agora: <b>${tot}</b></p>
+  <p class="mute">O progresso fica salvo neste aparelho.</p>
+  <p class="cp">© DVABRAO SERVIÇOS LTDA</p></div>`;}
+function sudokuMenu(){const m=shell('Sudoku');
+  m.innerHTML=`<div class="cards">${SORDER.map(v=>`<button class="card" data-v="${v}"><div class="ic ic1 sm">${v==='mini4'?'4':v==='mini6'?'6':v==='killer'?'Σ':v==='diag'?'X':v==='jigsaw'?'◩':'9'}</div><div><b>${SVAR[v].name}</b><small>${SVAR[v].desc}</small></div><span class="dn">${countDone('sudoku|'+v+'|')} ✓</span></button>`).join('')}</div>`;
+  m.querySelectorAll('.card').forEach(b=>b.onclick=()=>go(levels,'sudoku',b.dataset.v));}
+function levels(g,v){const m=shell(g==='sudoku'?SVAR[v].name:GNAME[g]);const D=['Para relaxar','Exige mais atenção','Para quem gosta de desafio'];
+  m.innerHTML=`<div class="cards">${[0,1,2].map(l=>`<button class="card lvl l${l}" data-l="${l}"><div class="ic">${'★'.repeat(l+1)}</div><div><b>${LV[l]}</b><small>${D[l]}</small></div><span class="dn">${countDone(key(g,v,l,''))} ✓</span></button>`).join('')}</div>`;
+  m.querySelectorAll('.card').forEach(b=>b.onclick=()=>go(list,g,v,+b.dataset.l));}
+const shownPages={};
+function list(g,v,l){const pk=key(g,v,l,'');const m=shell((g==='sudoku'?SVAR[v].name:GNAME[g])+' · '+LV[l]);let count=shownPages[pk]||60;
+  const firstOpen=()=>{let n=1;while(store.d.done[key(g,v,l,n)])n++;return n;};
+  function draw(){let h='';for(let n=1;n<=count;n++){const k=key(g,v,l,n);const st=store.d.done[k]?'ok':store.d.prog[k]?'pg':'';h+=`<button class="nb ${st}" data-n="${n}">${n}</button>`;}
+    m.innerHTML=`<button class="cont" id="nx">▶&nbsp; Jogar o próximo: nº ${firstOpen()}</button><div class="leg"><span class="ok">✓ resolvido</span><span class="pg">● em andamento</span></div><div class="nums">${h}</div><button class="btn wide" id="more">Mostrar mais 60 jogos</button>`;
+    m.querySelectorAll('.nb').forEach(b=>b.onclick=()=>go(play,g,v,l,+b.dataset.n));
+    $('#nx').onclick=()=>go(play,g,v,l,firstOpen());
+    $('#more').onclick=()=>{count+=60;shownPages[pk]=count;draw();};}
+  draw();}
+function play(g,v,l,n){store.d.last={g,v,l,n};store.save();
+  const title=g==='sudoku'?SVAR[v].name:GNAME[g];const m=shell(title,'<span class="tm" id="tm">0:00</span>');m.innerHTML='<div class="loading">Preparando o jogo…</div>';
+  const k=key(g,v,l,n);const to=setTimeout(()=>{
+    if(g==='sudoku')sudokuUI(m,cached(k,()=>genSudoku(v,l,n)),k,v,l,n);
+    else if(g==='cross')crossUI(m,cached(k,()=>genCross(l,n)),k,l,n);
+    else wsUI(m,cached(k,()=>genWS(l,n)),k,l,n);},30);
+  cleanupFns.push(()=>clearTimeout(to));}
+function startTimer(get,set,isDone,save){const tm=$('#tm');tm.textContent=fmtT(get());
+  const iv=setInterval(()=>{if(isDone()||document.hidden)return;set(get()+1);tm.textContent=fmtT(get());if(get()%10===0)save();},1000);
+  cleanupFns.push(()=>{clearInterval(iv);save();});}
+function winModal(g,v,l,n,t,extra){modal(`<div class="big">🎉</div><h2>Parabéns!</h2><p>Tempo: <b>${fmtT(t)}</b>${extra||''}</p>`,[['Próximo jogo',()=>replaceScreen(play,g,v,l,n+1),'pri'],['Voltar à lista',goBack]]);}
+function boardPx(N,reserve,max){return Math.max(18,Math.floor(Math.min(innerWidth-16,max,innerHeight-reserve)/N));}
+function prevBest(k){const d=store.d.done[k];return d?`<span class="bdg">✓ já resolvido em ${fmtT(d.t)}</span>`:'';}
+function addKeys(h){document.addEventListener('keydown',h);cleanupFns.push(()=>document.removeEventListener('keydown',h));}
+
+// ===================== SUDOKU UI =====================
+function regionColors(reg,N){// colore regiões vizinhas com cores diferentes
+  const adj=Array.from({length:N},()=>new Set());for(let i=0;i<N*N;i++)for(const j of nb4(i,N))if(reg[i]!==reg[j])adj[reg[i]].add(reg[j]);
+  const col=new Array(N).fill(-1);for(let k=0;k<N;k++){const used=new Set([...adj[k]].map(x=>col[x]));let c=k%9;for(let t=0;t<9;t++){if(!used.has((c+t)%9)){c=(c+t)%9;break;}}col[k]=c;}return col;}
+function sudokuUI(m,P,k,v,l,n){const N=P.N,NN=N*N;const S=buildStruct(N,P.reg,P.diag);
+  const peers=Array.from({length:NN},(_,i)=>{const s=new Set();for(const u of S.cellUnits[i])for(const c of S.units[u])if(c!==i)s.add(c);return[...s];});
+  const pr=store.d.prog[k];let vals=pr?pr.v.slice():P.giv.slice(),notes=pr?pr.n.slice():new Array(NN).fill(0),t=pr?pr.t:0,hints=pr?pr.h||0:0;
+  let sel=-1,noteMode=false,hist=[],flash=new Set(),done=false;
+  let cageOf=null;const cageLbl={};if(P.cages){cageOf=new Int16Array(NN);P.cages.forEach((cg,ki)=>{cg.cells.forEach(c=>cageOf[c]=ki);cageLbl[cg.cells[0]]=cg.sum;});}
+  P.jig=SVAR[v].jigsaw;const jcol=regionColors(P.reg,N);const cs=boardPx(N,300,520);const ncol=N===4?2:3;
+  m.innerHTML=`<div class="sub">${LV[l]} · Jogo nº ${n} ${prevBest(k)}</div>
+  <div class="board sdk ${P.cages?'killer':''}" id="bd" style="grid-template-columns:repeat(${N},${cs}px);--cs:${cs}px"></div>
+  <div class="tools"><button data-a="undo">↶<small>Desfazer</small></button><button data-a="erase">⌫<small>Apagar</small></button><button data-a="notes" id="nbt">✎<small>Notas</small></button><button data-a="hint">💡<small>Dica</small></button><button data-a="check">✔<small>Verificar</small></button></div>
+  <div class="pad" id="pad" style="grid-template-columns:repeat(${N},1fr)"></div>
+  <label class="opt"><input type="checkbox" id="ae" ${store.d.set.autoerr?'checked':''}> Marcar erros automaticamente</label>
+  ${P.cages?'<div class="hint2">Killer: os números de cada gaiola tracejada somam o valor do canto e não se repetem.</div>':''}${P.diag?'<div class="hint2">Diagonal: as duas diagonais sombreadas também têm todos os números.</div>':''}`;
+  const bd=$('#bd'),pad=$('#pad');
+  function render(){let h='';const sv=sel>=0?vals[sel]:0;const ps=sel>=0?new Set(peers[sel]):null;const auto=store.d.set.autoerr;
+    for(let i=0;i<NN;i++){const r=Math.floor(i/N),c=i%N;let cls='c';
+      if(P.giv[i])cls+=' g';if(P.jig&&i!==sel&&!(ps&&ps.has(i))&&!(sv&&vals[i]===sv))cls+=' j'+jcol[P.reg[i]];if(P.diag&&(r===c||r+c===N-1))cls+=' dg';
+      if(i===sel)cls+=' sel';else if(ps&&ps.has(i))cls+=' hl';if(sv&&vals[i]===sv&&i!==sel)cls+=' same';
+      if(vals[i]&&!P.giv[i]&&vals[i]!==P.sol[i]&&(auto||flash.has(i)))cls+=' err';
+      cls+=c<N-1?(P.reg[i]!==P.reg[i+1]?' rT':''):' r0';cls+=r<N-1?(P.reg[i]!==P.reg[i+N]?' bT':''):' b0';
+      let inner='';
+      if(cageOf){const ki=cageOf[i];const T=r>0&&cageOf[i-N]===ki,B=r<N-1&&cageOf[i+N]===ki,Lf=c>0&&cageOf[i-1]===ki,R=c<N-1&&cageOf[i+1]===ki;
+        inner+=`<div class="cg" style="top:${T?-1:3}px;bottom:${B?-1:3}px;left:${Lf?-1:3}px;right:${R?-1:3}px;${T?'':'border-top-style:dashed;'}${B?'':'border-bottom-style:dashed;'}${Lf?'':'border-left-style:dashed;'}${R?'':'border-right-style:dashed;'}"></div>`;
+        if(cageLbl[i]!=null)inner+=`<b class="cs">${cageLbl[i]}</b>`;}
+      if(vals[i])inner+=`<span class="v">${vals[i]}</span>`;
+      else if(notes[i]){inner+=`<div class="nt" style="grid-template-columns:repeat(${ncol},1fr)">`;for(let d=1;d<=N;d++)inner+=`<span>${notes[i]&(1<<d)?d:''}</span>`;inner+='</div>';}
+      h+=`<div class="${cls}" data-i="${i}">${inner}</div>`;}
+    bd.innerHTML=h;
+    const cnt=new Array(N+1).fill(0);vals.forEach(x=>{if(x)cnt[x]++;});
+    let ph='';for(let d=1;d<=N;d++)ph+=`<button data-d="${d}" class="${cnt[d]>=N?'full':''}">${d}</button>`;pad.innerHTML=ph;
+    $('#nbt').classList.toggle('on',noteMode);}
+  const snap=()=>{hist.push({v:vals.slice(),n:notes.slice()});if(hist.length>300)hist.shift();};
+  function input(d){if(done||sel<0||P.giv[sel])return;
+    if(noteMode){if(vals[sel])return;snap();notes[sel]^=1<<d;}
+    else{snap();if(vals[sel]===d)vals[sel]=0;else{vals[sel]=d;notes[sel]=0;for(const p of peers[sel])notes[p]&=~(1<<d);}}
+    after();}
+  function erase(){if(done||sel<0||P.giv[sel]||(!vals[sel]&&!notes[sel]))return;snap();vals[sel]=0;notes[sel]=0;after();}
+  function undo(){if(done||!hist.length)return;const h=hist.pop();vals=h.v;notes=h.n;after();}
+  function hint(){if(done)return;let i=sel;
+    if(i<0||P.giv[i]||vals[i]===P.sol[i]){const em=[];for(let j=0;j<NN;j++)if(vals[j]!==P.sol[j])em.push(j);if(!em.length)return;i=em[Math.floor(Math.random()*em.length)];}
+    snap();vals[i]=P.sol[i];notes[i]=0;for(const p of peers[i])notes[p]&=~(1<<P.sol[i]);sel=i;hints++;toast('Dica: '+P.sol[i]+' nesta casa');after();}
+  function check(){let w=0;flash=new Set();for(let i=0;i<NN;i++)if(vals[i]&&vals[i]!==P.sol[i]){flash.add(i);w++;}render();
+    if(w){toast(w===1?'1 número errado (em vermelho)':w+' números errados (em vermelho)');setTimeout(()=>{flash=new Set();if(bd.isConnected)render();},2600);}else toast('Tudo certo até aqui! 👍');}
+  function save(){if(done)return;store.d.prog[k]={v:vals,n:notes,t,h:hints};store.save();}
+  function after(){save();render();if(vals.every((x,i)=>x===P.sol[i]))win();}
+  function win(){done=true;sel=-1;delete store.d.prog[k];const old=store.d.done[k];store.d.done[k]={t:old?Math.min(old.t,t):t,h:hints};store.save();render();
+    winModal('sudoku',v,l,n,t,hints?` · Dicas: ${hints}`:'');}
+  bd.onclick=e=>{const c=e.target.closest('.c');if(!c)return;sel=+c.dataset.i;render();};
+  pad.onclick=e=>{const b=e.target.closest('button');if(b)input(+b.dataset.d);};
+  m.querySelector('.tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+    if(a==='undo')undo();else if(a==='erase')erase();else if(a==='notes'){noteMode=!noteMode;render();}else if(a==='hint')hint();else if(a==='check')check();};
+  $('#ae').onchange=e=>{store.d.set.autoerr=e.target.checked;store.save();render();};
+  addKeys(e=>{if(e.key>='1'&&e.key<=String(N)){input(+e.key);e.preventDefault();}
+    else if(e.key==='Backspace'||e.key==='Delete'||e.key==='0'){erase();e.preventDefault();}
+    else if(e.key==='n'||e.key==='N'){noteMode=!noteMode;render();}
+    else if((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='Z')){undo();e.preventDefault();}
+    else if(e.key.startsWith('Arrow')){if(sel<0)sel=0;else{let r=Math.floor(sel/N),c=sel%N;if(e.key==='ArrowUp')r=(r+N-1)%N;if(e.key==='ArrowDown')r=(r+1)%N;if(e.key==='ArrowLeft')c=(c+N-1)%N;if(e.key==='ArrowRight')c=(c+1)%N;sel=r*N+c;}render();e.preventDefault();}});
+  startTimer(()=>t,x=>t=x,()=>done,save);render();}
+
+// ===================== PALAVRAS CRUZADAS UI =====================
+function crossUI(m,P,k,l,n){const S=P.S,NN=S*S,sol=P.let;const pr=store.d.prog[k];
+  let user=pr?pr.u.slice():new Array(NN).fill(''),t=pr?pr.t:0,hints=pr?pr.h||0:0,hinted=new Set(pr&&pr.hd?pr.hd:[]),done=false,flash=new Set();
+  const wa=new Int16Array(NN).fill(-1),wd=new Int16Array(NN).fill(-1);P.words.forEach((w,wi)=>w.cells.forEach(c=>{(w.d?wd:wa)[c]=wi;}));
+  let dir=P.words[0].d,sel=P.words[0].cells[0];
+  const fixDir=()=>{if((dir?wd[sel]:wa[sel])<0)dir=1-dir;};
+  const curW=()=>{const a=dir?wd[sel]:wa[sel];return a>=0?a:(dir?wa[sel]:wd[sel]);};
+  const cs=boardPx(S,350,600);const fs=Math.max(6,Math.round(cs*0.17));
+  m.innerHTML=`<div class="sub">${LV[l]} · Jogo nº ${n} ${prevBest(k)}</div>
+  <div class="cbar"><button class="ib sm" id="pw">‹</button><div id="cb"></div><button class="ib sm" id="nw">›</button></div>
+  <div class="board cw" id="bd" style="grid-template-columns:repeat(${S},${cs}px);--cs:${cs}px;--fs:${fs}px"></div>
+  <div class="tools"><button data-a="dir">⇄<small>Direção</small></button><button data-a="hl">💡<small>Letra</small></button><button data-a="hw">🔤<small>Palavra</small></button><button data-a="check">✔<small>Verificar</small></button></div>
+  <div class="kb" id="kb">${['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].map((row,ri)=>`<div>${[...row].map(c=>`<button data-k="${c}">${c}</button>`).join('')}${ri===2?'<button data-k="BK" class="bk">⌫</button>':''}</div>`).join('')}</div>`;
+  const bd=$('#bd'),cb=$('#cb');
+  function render(){const cw=curW();const wc=new Set(cw>=0?P.words[cw].cells:[]);let h='';
+    for(let i=0;i<NN;i++){const ty=P.type[i];
+      if(ty===0)h+='<div class="c x"></div>';
+      else if(ty===2){const cl=P.clues[i];const two=cl.a!=null&&cl.d!=null;let s='';
+        if(cl.a!=null)s+=`<div class="q${cw===cl.a?' on':''}"><span>${esc(P.words[cl.a].clue)}</span><i>▸</i></div>`;
+        if(cl.d!=null)s+=`<div class="q${cw===cl.d?' on':''}"><span>${esc(P.words[cl.d].clue)}</span><i>▾</i></div>`;
+        h+=`<div class="c k${two?' two':''}" data-i="${i}">${s}</div>`;}
+      else{let cls='c l';if(i===sel)cls+=' sel';else if(wc.has(i))cls+=' inw';if(flash.has(i))cls+=' err';if(hinted.has(i))cls+=' hnt';if(done)cls+=' fin';
+        h+=`<div class="${cls}" data-i="${i}">${user[i]}</div>`;}}
+    bd.innerHTML=h;
+    if(cw>=0){const w=P.words[cw];cb.innerHTML=`<span class="ar">${w.d?'↓':'→'}</span> ${esc(w.clue)} <small>(${w.w.length} letras)</small>`;}}
+  function save(){if(done)return;store.d.prog[k]={u:user,t,h:hints,hd:[...hinted]};store.save();}
+  function after(){save();render();let ok=true;for(let i=0;i<NN;i++)if(P.type[i]===1&&user[i]!==sol[i]){ok=false;break;}if(ok)win();}
+  function win(){done=true;delete store.d.prog[k];const old=store.d.done[k];store.d.done[k]={t:old?Math.min(old.t,t):t,h:hints};store.save();render();winModal('cross','-',l,n,t,hints?` · Dicas: ${hints}`:'');}
+  function selWord(wi,toEmpty=true){const w=P.words[wi];dir=w.d;sel=(toEmpty&&w.cells.find(c=>!user[c]))||w.cells[0];render();}
+  function typeL(L){if(done||P.type[sel]!==1)return;if(!hinted.has(sel))user[sel]=L;const w=P.words[curW()];const ix=w.cells.indexOf(sel);if(ix<w.cells.length-1)sel=w.cells[ix+1];after();}
+  function bksp(){if(done||P.type[sel]!==1)return;if(user[sel]&&!hinted.has(sel)){user[sel]='';}else{const w=P.words[curW()];const ix=w.cells.indexOf(sel);if(ix>0){sel=w.cells[ix-1];if(!hinted.has(sel))user[sel]='';}}after();}
+  function reveal(cells){if(done)return;let c=0;for(const i of cells)if(user[i]!==sol[i]){user[i]=sol[i];hinted.add(i);c++;}if(c){hints++;after();}}
+  function check(){flash=new Set();let w=0;for(let i=0;i<NN;i++)if(P.type[i]===1&&user[i]&&user[i]!==sol[i]){flash.add(i);w++;}render();
+    if(w){toast(w===1?'1 letra errada (em vermelho)':w+' letras erradas (em vermelho)');setTimeout(()=>{flash=new Set();if(bd.isConnected)render();},2600);}else toast('Nenhuma letra errada até aqui! 👍');}
+  function move(dr,dc){let r=Math.floor(sel/S),c=sel%S;for(let s=0;s<S;s++){r+=dr;c+=dc;if(r<0||c<0||r>=S||c>=S)return;if(P.type[r*S+c]===1){sel=r*S+c;dir=dr?1:0;fixDir();render();return;}}}
+  bd.onclick=e=>{const el=e.target.closest('.c');if(!el||el.dataset.i==null)return;const i=+el.dataset.i;
+    if(P.type[i]===1){if(i===sel){if((dir?wa[i]:wd[i])>=0)dir=1-dir;}else{sel=i;fixDir();}render();}
+    else if(P.type[i]===2){const cl=P.clues[i];const cw=curW();let wi=cl.a!=null?cl.a:cl.d;if(cl.a!=null&&cl.d!=null&&cw===cl.a)wi=cl.d;selWord(wi);}};
+  $('#kb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='BK')bksp();else typeL(b.dataset.k);};
+  $('#pw').onclick=()=>selWord((curW()-1+P.words.length)%P.words.length);
+  $('#nw').onclick=()=>selWord((curW()+1)%P.words.length);
+  m.querySelector('.tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+    if(a==='dir'){if((dir?wa[sel]:wd[sel])>=0){dir=1-dir;render();}}else if(a==='hl')reveal([sel]);else if(a==='hw')reveal(P.words[curW()].cells);else if(a==='check')check();};
+  addKeys(e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const kk=e.key;
+    if(/^[a-zA-ZçÇ]$/.test(kk)){typeL(norm(kk));e.preventDefault();}
+    else if(kk==='Backspace'||kk==='Delete'){bksp();e.preventDefault();}
+    else if(kk==='ArrowUp'){move(-1,0);e.preventDefault();}else if(kk==='ArrowDown'){move(1,0);e.preventDefault();}
+    else if(kk==='ArrowLeft'){move(0,-1);e.preventDefault();}else if(kk==='ArrowRight'){move(0,1);e.preventDefault();}
+    else if(kk==='Tab'){selWord((curW()+(e.shiftKey?-1:1)+P.words.length)%P.words.length);e.preventDefault();}
+    else if(kk===' '){if((dir?wa[sel]:wd[sel])>=0){dir=1-dir;render();}e.preventDefault();}});
+  startTimer(()=>t,x=>t=x,()=>done,save);fixDir();render();}
+
+// ===================== CAÇA-PALAVRAS UI =====================
+const WCOL=['#ff6b6b','#ffd93d','#5ad17a','#4d96ff','#c77dff','#ff9f45','#2ec4b6','#f15bb5','#9ef01a','#00bbf9','#fee440','#ff7096','#8ac926','#ffca3a','#9b72cf','#1982c4'];
+function wsUI(m,P,k,l,n){const S=P.S;const pr=store.d.prog[k];let found=new Set(pr?pr.f:[]),t=pr?pr.t:0,done=false;
+  const cs=boardPx(S,330,560);
+  m.innerHTML=`<div class="sub">${LV[l]} · Jogo nº ${n} · Tema: <b>${esc(P.theme)}</b> ${prevBest(k)}</div>
+  <div class="wsb" id="bd" style="width:${cs*S}px;height:${cs*S}px"><div class="wsg" style="grid-template-columns:repeat(${S},${cs}px);font-size:${Math.round(cs*0.56)}px">${P.grid.map(ch=>`<div style="height:${cs}px">${ch}</div>`).join('')}</div><svg id="sv" width="${cs*S}" height="${cs*S}"></svg></div>
+  <div class="wl" id="wl"></div><div class="hint2">Arraste o dedo sobre a palavra, ou toque na primeira e depois na última letra.${l===2?' No difícil as palavras também aparecem de trás para frente.':''}</div>`;
+  const bd=$('#bd'),sv=$('#sv'),wl=$('#wl');let start=null,cur=null,armed=null;
+  const ctr=([r,c])=>[(c+.5)*cs,(r+.5)*cs];
+  const line=(a,b,col,op)=>{const[x1,y1]=ctr(a),[x2,y2]=ctr(b);return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-opacity="${op}" stroke-width="${cs*0.78}" stroke-linecap="round"/>`;};
+  const endOf=w=>[w.r+w.dr*(w.w.length-1),w.c+w.dc*(w.w.length-1)];
+  function draw(){let h='';P.words.forEach((w,wi)=>{if(found.has(wi))h+=line([w.r,w.c],endOf(w),WCOL[wi%WCOL.length],0.45);});
+    if(start&&cur)h+=line(start,cur,'#8fa2ff',0.5);if(armed&&!start)h+=line(armed,armed,'#8fa2ff',0.5);sv.innerHTML=h;}
+  function renderList(){wl.innerHTML=P.words.map((w,wi)=>`<span class="${found.has(wi)?'f':''}" style="${found.has(wi)?'--wc:'+WCOL[wi%WCOL.length]:''}">${esc(w.show)}</span>`).join('')+`<div class="cnt">${found.size} de ${P.words.length}</div>`;}
+  const eq=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+  function cellAt(e){const r=bd.getBoundingClientRect();return[Math.max(0,Math.min(S-1,Math.floor((e.clientY-r.top)/cs))),Math.max(0,Math.min(S-1,Math.floor((e.clientX-r.left)/cs)))];}
+  function snapEnd(a,b){const dr=b[0]-a[0],dc=b[1]-a[1];if(!dr&&!dc)return a.slice();const q=Math.round(Math.atan2(dr,dc)/(Math.PI/4));const sr=Math.round(Math.sin(q*Math.PI/4)),sc=Math.round(Math.cos(q*Math.PI/4));
+    let len=Math.max(Math.abs(dr),Math.abs(dc));while(len>0){const r=a[0]+sr*len,c=a[1]+sc*len;if(r>=0&&r<S&&c>=0&&c<S)break;len--;}return[a[0]+sr*len,a[1]+sc*len];}
+  function tryWord(a,b){for(let wi=0;wi<P.words.length;wi++){if(found.has(wi))continue;const w=P.words[wi];const s=[w.r,w.c],e=endOf(w);
+      if((eq(a,s)&&eq(b,e))||(eq(a,e)&&eq(b,s))){found.add(wi);save();draw();renderList();if(navigator.vibrate)try{navigator.vibrate(30);}catch(x){}
+        if(found.size===P.words.length)win();else toast('✓ '+w.show);return;}}
+    draw();}
+  function save(){if(done)return;store.d.prog[k]={f:[...found],t};store.save();}
+  function win(){done=true;delete store.d.prog[k];const old=store.d.done[k];store.d.done[k]={t:old?Math.min(old.t,t):t};store.save();winModal('ws','-',l,n,t,'');}
+  bd.addEventListener('pointerdown',e=>{if(done)return;e.preventDefault();try{bd.setPointerCapture(e.pointerId);}catch(x){}start=cellAt(e);cur=start.slice();draw();});
+  bd.addEventListener('pointermove',e=>{if(!start)return;const s=snapEnd(start,cellAt(e));if(!eq(s,cur)){cur=s;draw();}});
+  const up=()=>{if(!start)return;const a=start,b=cur;start=null;cur=null;
+    if(eq(a,b)){if(armed&&!eq(armed,a)){const ar=armed;armed=null;tryWord(ar,snapEnd(ar,a));}else{armed=armed?null:a;draw();}return;}
+    armed=null;tryWord(a,b);};
+  bd.addEventListener('pointerup',up);bd.addEventListener('pointercancel',()=>{start=null;cur=null;draw();});
+  startTimer(()=>t,x=>t=x,()=>done,save);draw();renderList();}
+
+// ---------- início ----------
+stack.push([home,[]]);if(!EMB)try{history.replaceState({n:1},'');}catch(e){}
+home();
+</script></body></html>
