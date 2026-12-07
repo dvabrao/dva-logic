@@ -1471,7 +1471,7 @@ let cleanupFns=[];function cleanup(){const f=cleanupFns;cleanupFns=[];f.forEach(
 function later(fn,ms){const t=setTimeout(fn,ms);cleanupFns.push(()=>clearTimeout(t));return t;}
 
 // ---------- sons ----------
-const SND={ctx:null,buf:{},el:{},names:['tap','select','place','pour','clink','slide','merge','error','good','win','fly','flip','move','capture','check','dice','drop','splash','boom','clack','e0','e1','e2','e3'],
+const SND={ctx:null,buf:{},el:{},names:['tap','select','place','pour','clink','slide','merge','error','good','win','fly','flip','move','capture','check','dice','drop','splash','boom','clack','e0','e1','e2','e3','pclack','pcush','ppocket','pcue','bow','thunk','wind','shuffle','card','roll'],
   init(){if(this.ctx||this.failed)return;try{const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C();
       this.names.forEach(n=>fetch('sfx/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>new Promise((ok,no)=>this.ctx.decodeAudioData(b,ok,no))).then(a=>{this.buf[n]=a;}).catch(()=>{}));
     }catch(e){this.failed=true;}},
