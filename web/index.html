@@ -306,6 +306,23 @@ main{max-width:640px;margin:0 auto;padding:12px 12px 48px;display:flex;flex-dire
 .trick{position:relative;width:150px;height:150px;--cw:46px;--ch:64px}.tc{position:absolute}.tc.s{left:52px;bottom:0}.tc.n{left:52px;top:0}.tc.w{left:0;top:43px}.tc.e{right:0;top:43px}
 .bidbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:8px}.bidbar span{width:100%;text-align:center;font-weight:600}.bidbar .btn{padding:8px 13px}
 .hand3{display:flex;flex-wrap:wrap;justify-content:center;margin-top:10px;--cw:44px;--ch:62px;max-width:520px}.hc{margin:0 -6px 6px;opacity:.6;transition:transform .12s}.hc.ok{opacity:1;transform:translateY(-6px)}
+/* ---------- magnata ---------- */
+.mglogo{text-align:center;margin:6px 0 10px;line-height:1}.mglogo b{display:block;font-size:34px;letter-spacing:4px;color:#1e8449;text-shadow:0 2px 0 #b8e6c8}.mglogo span{font-size:15px;letter-spacing:8px;color:#e8772e;font-weight:700}
+.mglogo.sm{margin:0 0 4px}.mglogo.sm b{font-size:calc(var(--cs)*.62);letter-spacing:2px}.mglogo.sm span{font-size:calc(var(--cs)*.3);letter-spacing:4px}
+.mgset p{color:var(--mute)}.mgpl{display:flex;align-items:center;gap:8px;margin:8px 0}.mgpl input{flex:1;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fffaf3}.tk{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:0 0 0 3px #fff,0 2px 4px rgba(0,0,0,.2)}
+.btn.sm{padding:8px 10px;font-size:13px}
+.mgboard{display:grid;grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(11,1fr);background:#dff3e4;border:4px solid #1e8449;border-radius:12px;box-shadow:0 10px 24px rgba(30,132,73,.25);position:relative;user-select:none}
+.mgc{position:relative;background:#fffdf7;border:.5px solid #c9dccc;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:calc(var(--cs)*.17);line-height:1.02;text-align:center;padding:1px}
+.mgc .bar{position:absolute;left:0;right:0;top:0;height:22%}.mgc.l .bar{left:auto;width:22%;height:auto;bottom:0;right:0;top:0}.mgc.t .bar{top:auto;bottom:0}.mgc.r .bar{right:auto;left:0;width:22%;height:auto;bottom:0}
+.mgc .nm{font-weight:600;color:#2b2140;max-width:100%;word-break:break-word;padding-top:10%}.mgc .nm em{display:block;font-style:normal;font-size:calc(var(--cs)*.34)}.mgc.cor .nm{font-size:calc(var(--cs)*.16)}
+.mgc .pr{font-size:calc(var(--cs)*.16);color:var(--mute)}.mgc .own{position:absolute;right:2px;bottom:2px;width:calc(var(--cs)*.2);height:calc(var(--cs)*.2);border-radius:50%;box-shadow:0 0 0 1.5px #fff}
+.mgc .hs{position:absolute;left:1px;bottom:1px;font-size:calc(var(--cs)*.17)}.mgc .tks{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1px;pointer-events:none}.mgc .tks b{width:calc(var(--cs)*.36);height:calc(var(--cs)*.36);border-radius:50%;box-shadow:0 0 0 2px #fff,0 2px 3px rgba(0,0,0,.35)}
+.mgmid{grid-row:2/11;grid-column:2/11;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;gap:6px}
+.mgmid .dz{display:flex;gap:8px}.mgmid .dz svg{width:calc(var(--cs)*1.1);height:calc(var(--cs)*1.1)}.mgmid .who{background:#fff;border-radius:12px;padding:5px 12px;font-size:14px;box-shadow:inset 4px 0 0 var(--c),0 2px 6px rgba(0,0,0,.08)}
+.mgmid .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.mgmid .acts .btn{padding:9px 12px;font-size:14px}.mgmid .lg{font-size:12px;color:#3d5a45;text-align:center;line-height:1.35;max-width:95%}
+.mgpls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;max-width:520px;margin-top:10px}.mgp{background:#fff;border-radius:12px;padding:6px 10px;display:grid;grid-template-columns:auto 1fr auto;gap:2px 6px;align-items:center;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.mgp .tk{width:14px;height:14px;background:var(--c)}.mgp small{grid-column:2/4;color:var(--mute)}.mgp.on{box-shadow:0 0 0 2px var(--c)}.mgp.out{opacity:.4;text-decoration:line-through}
+.mgcard{background:linear-gradient(160deg,#fff,#fff4e0)}.mgbar{height:10px;border-radius:5px;margin:6px 0}.bld{display:flex;align-items:center;gap:8px;margin:6px 0;text-align:left;font-size:14px}.bld i{width:12px;height:12px;border-radius:3px}.bld span{flex:1}
 </style></head>
 <body><div id="app"></div>
 <script>{
@@ -1551,10 +1568,11 @@ Q:'<path d="M9.5 14 L14.5 31 H30.5 L35.5 14 L28.8 22.5 L26.2 9.5 L22.5 21.5 L18.
 K:'<path d="M21 3.5h3v4h4v3h-4v4.2h-3v-4.2h-4v-3h4Z"/><path d="M12 31 C9.5 22 15 16.5 22.5 16.5 C30 16.5 35.5 22 33 31Z"/><rect x="10" y="31" width="25" height="9" rx="2.4"/>'};
 const PDET={B:'<path d="M20 20 L25 25" stroke-width="2" stroke-linecap="round"/>',N:'<circle cx="19" cy="15.5" r="1.4"/>',K:'',Q:'',R:'<path d="M15 21h15" stroke-width="1.5"/>',P:''};
 function pieceSvg(p){const u=p.toUpperCase(),w=p===u;return`<svg viewBox="0 0 45 45" class="pc"><g fill="${w?'url(#pcw)':'url(#pcb)'}" stroke="${w?'#6b5236':'#05030a'}" stroke-width="1.5" stroke-linejoin="round">${PSH[u]}</g><g fill="${w?'#6b5236':'#e9dcc4'}" stroke="${w?'#6b5236':'#e9dcc4'}">${PDET[u]}</g><g fill="none" stroke="${w?'rgba(255,255,255,.9)':'rgba(255,255,255,.28)'}" stroke-width="1.2" stroke-linecap="round"><path d="M15 37 h6"/></g></svg>`;}
-document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="pcw" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f4e7cf"/><stop offset="1" stop-color="#c9ad84"/></radialGradient><radialGradient id="pcb" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#6b5c80"/><stop offset=".5" stop-color="#2c2340"/><stop offset="1" stop-color="#0c0814"/></radialGradient></defs></svg>');
+document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#efe6d6"/></linearGradient><radialGradient id="pcw" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f4e7cf"/><stop offset="1" stop-color="#c9ad84"/></radialGradient><radialGradient id="pcb" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#6b5c80"/><stop offset=".5" stop-color="#2c2340"/><stop offset="1" stop-color="#0c0814"/></radialGradient></defs></svg>');
 TH3.xadrez=`<rect x="14" y="6" width="72" height="60" rx="6" fill="#f3e2c4"/>${[0,1,2,3,4,5].map(i=>[0,1,2,3,4,5].map(j=>(i+j)%2?`<rect x="${14+j*12}" y="${6+i*10}" width="12" height="10" fill="#b98a5e"/>`:'').join('')).join('')}<g transform="translate(18 16) scale(1)"><g fill="#fffaf0" stroke="#5a4a3a" stroke-width="1.4">${PSH.K}</g></g><g transform="translate(46 18) scale(.95)"><g fill="#2b2140" stroke="#000" stroke-width="1.4">${PSH.N}</g></g>`;
 
 const TH4={
+magnata:`<rect x="14" y="6" width="72" height="62" rx="6" fill="#f5efe1"/><rect x="26" y="18" width="48" height="38" rx="4" fill="#dff3e4"/>${[0,1,2,3,4,5].map(i=>`<rect x="${14+i*12}" y="6" width="12" height="8" fill="${['#8d5a3b','#7ec8f2','#e8579b','#f39c12','#e74c3c','#f1c40f'][i]}"/>`).join('')}<text x="50" y="35" font-size="9" font-weight="700" text-anchor="middle" fill="#1e8449">MAGNATA</text><text x="50" y="46" font-size="7" font-weight="600" text-anchor="middle" fill="#1e8449">RIBEIRÃO</text><path d="M44 62 l6 -6 l6 6 v4 h-12z" fill="#27ae60"/><circle cx="22" cy="58" r="4" fill="#e74c3c"/><circle cx="78" cy="58" r="4" fill="#3498db"/>`,
 spider:`<g transform="rotate(-10 40 40)"><rect x="18" y="12" width="32" height="46" rx="5" fill="#fff"/><text x="24" y="26" font-size="11" font-weight="700" fill="#2b2140">K</text><path transform="translate(26 30) scale(.8)" d="M10 1C10 1 2 8 2 12c0 3 3 4.5 6 2.5L7 19h6l-1-4.5c3 2 6 .5 6-2.5C18 8 10 1 10 1Z" fill="#2b2140"/></g><g transform="rotate(8 66 40)"><rect x="50" y="14" width="32" height="46" rx="5" fill="#fff"/><text x="56" y="28" font-size="11" font-weight="700" fill="#2b2140">Q</text><circle cx="66" cy="42" r="6" fill="#2b2140"/><g stroke="#2b2140" stroke-width="1.6">${[-1,1].map(s=>[-6,0,6].map(dy=>`<line x1="66" y1="42" x2="${66+s*12}" y2="${42+dy-3}"/>`).join('')).join('')}</g></g>`,
 spiderette:`<rect x="16" y="12" width="30" height="44" rx="5" fill="#fff"/><rect x="36" y="18" width="30" height="44" rx="5" fill="#fff" stroke="#ddd"/><rect x="56" y="24" width="30" height="44" rx="5" fill="#fff" stroke="#ddd"/><text x="62" y="38" font-size="11" font-weight="700" fill="#c0392b">A</text><path transform="translate(63 44) scale(.8)" d="M10 18S1 11.5 1 6.5C1 3.5 3.5 1.5 6 1.5c2 0 3.3 1.3 4 2.5.7-1.2 2-2.5 4-2.5 2.5 0 5 2 5 5C19 11.5 10 18 10 18Z" fill="#c0392b"/>`,
 freecell:`${[0,1,2,3].map(i=>`<rect x="${10+i*20}" y="8" width="17" height="22" rx="3" fill="none" stroke="rgba(255,255,255,.7)" stroke-dasharray="3 2"/>`).join('')}<rect x="14" y="36" width="24" height="32" rx="4" fill="#fff"/><rect x="42" y="36" width="24" height="32" rx="4" fill="#fff"/><text x="19" y="49" font-size="10" font-weight="700" fill="#c0392b">7</text><text x="47" y="49" font-size="10" font-weight="700" fill="#2b2140">6</text><rect x="70" y="12" width="17" height="22" rx="3" fill="#fff"/><text x="74" y="25" font-size="9" font-weight="700" fill="#2b2140">A</text>`,
@@ -1592,6 +1610,7 @@ const G={
   c4:{sec:'tabuleiro',name:'4 Seguidos',color:'#ff6b3d',two:1,kind:'vs',desc:'Alinhe quatro fichas da sua cor'},
   ludo:{sec:'tabuleiro',name:'Ludo',color:'#e8577a',kind:'vs',desc:'Leve suas 4 peças até o centro antes dos outros'},
   domino:{sec:'tabuleiro',name:'Dominó',color:'#1d7a5f',kind:'vs',desc:'Fique sem pedras primeiro'},
+  magnata:{sec:'tabuleiro',name:'Magnata Ribeirão',color:'#1e8449',kind:'vs',direct:1,desc:'Compre bairros de Ribeirão Preto, construa e cobre aluguel (2 a 4 jogadores)'},
   spider:{sec:'cartas',name:'Paciência Spider',color:'#2c3e8f',desc:'10 colunas, 2 baralhos: monte do Rei ao Ás no mesmo naipe',lv:['1 naipe','2 naipes','4 naipes']},
   spiderette:{sec:'cartas',name:'Spiderette',color:'#7a3fa0',desc:'A Spider com 1 baralho e 7 colunas',lv:['1 naipe','2 naipes','4 naipes']},
   freecell:{sec:'cartas',name:'FreeCell',color:'#0f7f6f',desc:'Use as casas livres para levar tudo às pilhas',lv:['4 casas livres','3 casas livres','2 casas livres']},
@@ -1615,7 +1634,7 @@ function home(){const m=shell('',null);const L=store.d.last;const ok=L&&G[L.g];
   <div class="secs">${[['',`Todos`]].concat(SECS).map(([k,t])=>`<button data-s="${k}" class="${(homeSec||'')===k?'on':''}">${t}</button>`).join('')}</div>
   ${SECS.filter(([k])=>!homeSec||homeSec===k).map(([k,t])=>`<h2 class="sech">${t}</h2><div class="grid">${Object.keys(G).filter(g=>G[g].sec===k).map(g=>{const d=gameDone(g);return`<button class="gc" data-g="${g}" style="--c:${G[g].color}"><b>${G[g].name}</b><i></i><svg viewBox="0 0 100 70">${thumb(g)}</svg>${d?`<span class="gd">${d}</span>`:''}</button>`;}).join('')}</div>`).join('')}
   <div class="foot">DVA Logic Games · versão ${VER}<br>© DVABRAO SERVIÇOS LTDA</div>`;
-  m.querySelectorAll('.gc').forEach(b=>b.onclick=()=>{const g=b.dataset.g;if(G[g].variants)go(variants);else go(levels,g);});
+  m.querySelectorAll('.gc').forEach(b=>b.onclick=()=>{const g=b.dataset.g;if(G[g].variants)go(variants);else if(G[g].direct)go(play,g,0,0);else go(levels,g);});
   m.querySelectorAll('.secs button').forEach(b=>b.onclick=()=>{homeSec=b.dataset.s||null;SND.play('tap');home();});
   if(ok)$('#cont').onclick=()=>go(play,L.g,L.l,L.n,L.v);}
 function about(){const m=shell('Sobre','#5b6cff');let v=0,d=0;for(const k in store.d.st){v+=store.d.st[k].v;d+=store.d.st[k].d;}
@@ -1641,7 +1660,7 @@ function list(g,l,v){const D=G[g];const pk=LPRE(g,l,v);const tot=D.puz?[PZ.m1.le
   draw();}
 const GEN2={nono:genNono,shikaku:genShikaku,sums:genSums,flow:genFlow,sort:(l,n)=>genSort('sort',l,n),nuts:(l,n)=>genSort('nuts',l,n),escape:genEscape,arrows:genArrows,memory:genMemory};
 const UI2={nono:nonoUI,shikaku:shikakuUI,sums:sumsUI,flow:flowUI,sort:sortUI,nuts:sortUI,escape:escapeUI,arrows:arrowsUI,memory:memoryUI};
-const UI3={xadrez:chessUI,puzzles:puzzleUI,damas:damasUI,velha:velhaUI,c4:c4UI,ludo:ludoUI,domino:dominoUI,sinuca:sinucaUI,arco:arcoUI,yatzy:yatzyUI,color:colorUI,spades:spadesUI,spider:spiderUI,spiderette:spiderUI,freecell:freecellUI};
+const UI3={xadrez:chessUI,puzzles:puzzleUI,damas:damasUI,velha:velhaUI,c4:c4UI,ludo:ludoUI,domino:dominoUI,sinuca:sinucaUI,magnata:(m,g)=>magnataUI(m,g),arco:arcoUI,yatzy:yatzyUI,color:colorUI,spades:spadesUI,spider:spiderUI,spiderette:spiderUI,freecell:freecellUI};
 function play(g,l,n,v,replay){const D=G[g];store.d.last={g,l,n,v};store.save();const k=KEY(g,l,n,v);
   const title=g==='sudoku'?SVAR[v].name:D.name;const m=shell(title,D.color,D.timer?`<span class="tm" id="tm">0:00</span>${sndBtn()}`:null);
   // jogo já resolvido: mostra o registro em vez de apagar
@@ -2646,6 +2665,100 @@ function spadesUI(m,g,l){const names=['Você','Ana','Parceiro','Caio'];let score
   $('#bb').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;bids[0]=+b.dataset.b;SND.play('select');render();bidStep();};
   $('#hd').onclick=e=>{const el=e.target.closest('.hc');if(!el||phase!=='play'||turn!==0||over||trick.length===4)return;const c=hands[0][+el.dataset.i];if(!legalFor(0).includes(c)){toast(trick.length?'Siga o naipe puxado':'Espadas ainda não foram usadas');SND.play('error',1,0.4);return;}play1(0,c);};
   deal();}
+
+// ===================== MAGNATA RIBEIRÃO (negócios de imóveis, 1 aparelho) =====================
+const MG_GC={mar:'#8d5a3b',cel:'#7ec8f2',ros:'#e8579b',lar:'#f39c12',ver:'#e74c3c',ama:'#f1c40f',vrd:'#27ae60',azu:'#2c3e9f'};
+const MG_SQ=[['go','Início'],['p','Vila Virgínia','mar',60],['sur','Surpresa'],['p','Ipiranga','mar',60],['tax','Imposto de Renda',200],['tr','Rodoviária',200],['p','Campos Elíseos','cel',100],['not','Notícia'],['p','Vila Tibério','cel',100],['p','Sumarezinho','cel',120],
+['jail','Detenção'],['p','Jardim Paulista','ros',140],['ut','CPFL Energia',150],['p','Higienópolis','ros',140],['p','Jardim Sumaré','ros',160],['tr','Aeroporto Leite Lopes',200],['p','Ribeirânia','lar',180],['sur','Surpresa'],['p','Jardim Irajá','lar',180],['p','Lagoinha','lar',200],
+['park','Parque Curupira'],['p','Centro · Praça XV','ver',220],['not','Notícia'],['p','Rua Duque de Caxias','ver',220],['p','Av. Nove de Julho','ver',240],['tr','Anel Viário',200],['p','Jardim Canadá','ama',260],['p','Alto da Boa Vista','ama',260],['ut','Saerp Água',150],['p','Jardim Califórnia','ama',280],
+['gojail','Vá para a detenção'],['p','Nova Aliança','vrd',300],['p','Jardim Botânico','vrd',300],['sur','Surpresa'],['p','Ribeirão Shopping','vrd',320],['tr','Rodovia Anhanguera',200],['not','Notícia'],['p','Jardim Olhos d’Água','azu',350],['tax','IPTU',100],['p','Vila do Golfe','azu',400]];
+const MG_SHORT=s=>s.replace('Jardim ','Jd. ').replace('Aeroporto ','Aerop. ').replace('Rodovia ','Rod. ').replace('Centro · ','');
+const MG_CARDS={sur:[['Ganhou a feira de ciências da escola! Receba R$100',p=>p.m+=100],['Consulta no dentista: pague R$50',p=>p.m-=50],['Herança de um tio: receba R$150',p=>p.m+=150],['Restituição do imposto: receba R$20',p=>p.m+=20],['Aniversário! Cada jogador te dá R$10','bday'],['Conta de luz atrasada: pague R$40',p=>p.m-=40],['Vá direto para o Início e receba R$200',{to:0}],['Saia da detenção de graça (guarde o cartão)','free'],['Vá para a detenção','jail'],['Vendeu bolo na escola: receba R$50',p=>p.m+=50],['Reforma: pague R$25 por casa e R$100 por hotel','repair'],['Prêmio do concurso de desenho: receba R$70',p=>p.m+=70]],
+  not:[['Multa de trânsito na Av. Nove de Julho: pague R$50',p=>p.m-=50],['Avance até o Ribeirão Shopping',{to:34}],['Avance até a Rodoviária',{to:5}],['Volte 3 casas',{back:3}],['Show no Theatro Pedro II: pague R$30 do ingresso',p=>p.m-=30],['Seu bairro ganhou uma praça: receba R$100',p=>p.m+=100],['Avance até o Centro · Praça XV',{to:21}],['Vá para a detenção','jail'],['Saia da detenção de graça (guarde o cartão)','free'],['Choveu no Parque Curupira: avance até lá',{to:20}],['Ganhou na rifa da quermesse: receba R$60',p=>p.m+=60],['Pague R$15 de estacionamento',p=>p.m-=15]]};
+const MG_TOK=['#e74c3c','#3498db','#2ecc71','#f1c40f'];
+function mgRent(G,i,dice){const s=MG_SQ[i],o=G.own[i];if(o==null)return 0;
+  if(s[0]==='tr'){const n=[5,15,25,35].filter(j=>G.own[j]===o).length;return 25*Math.pow(2,n-1);}
+  if(s[0]==='ut'){const both=G.own[12]===o&&G.own[28]===o;return dice*(both?10:4);}
+  const base=Math.round(s[3]/12.5),h=G.h[i]||0;if(h)return base*[1,5,15,40,55,70][h];const grp=MG_SQ.map((q,j)=>q[2]===s[2]?j:-1).filter(j=>j>=0);return grp.every(j=>G.own[j]===o)?base*2:base;}
+const mgHouseCost=i=>i<10?50:i<20?100:i<30?150:200;
+function magnataUI(m,g){const k='magnata|save';let G=store.d.prog[k]||null;
+  function setup(){m.innerHTML=`<div class="mglogo"><b>MAGNATA</b><span>RIBEIRÃO</span></div><div class="about mgset"><p>Compre bairros de Ribeirão Preto, construa casas e hotéis e cobre aluguel. Ganha quem sobrar no jogo (ou quem tiver mais patrimônio quando vocês decidirem parar).</p>
+    <div id="pls"></div><div class="row2"><button class="btn" id="addp">＋ Jogador</button><button class="btn" id="remp">－ Jogador</button></div><div class="row2"><button class="btn pri" id="start">Começar o jogo</button></div></div>`;
+    const pl=[{n:'Gabriel',ai:false},{n:'Papai',ai:false},{n:'Celular',ai:true}];
+    const draw=()=>{$('#pls').innerHTML=pl.map((p,i)=>`<div class="mgpl"><span class="tk" style="background:${MG_TOK[i]}"></span><input data-i="${i}" value="${esc(p.n)}" maxlength="12"><button class="btn sm" data-t="${i}">${p.ai?'🤖 Celular':'🙂 Pessoa'}</button></div>`).join('');
+      $('#pls').querySelectorAll('input').forEach(e=>e.oninput=()=>{pl[+e.dataset.i].n=e.value||('Jogador '+(+e.dataset.i+1));});$('#pls').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const p=pl[+b.dataset.t];p.ai=!p.ai;if(p.ai&&/^Jogador|^Papai|^Mamãe|^Gabriel/.test(p.n))p.n='Celular '+(+b.dataset.t+1);SND.play('tap');draw();});};
+    draw();$('#addp').onclick=()=>{if(pl.length<4){pl.push({n:'Jogador '+(pl.length+1),ai:false});draw();}};$('#remp').onclick=()=>{if(pl.length>2){pl.pop();draw();}};
+    $('#start').onclick=()=>{G={pl:pl.map((p,i)=>({n:p.n,ai:p.ai,c:MG_TOK[i],m:1500,pos:0,jail:0,free:0,out:false})),own:{},h:{},mort:{},turn:0,dbl:0,log:['Boa sorte! Cada um começa com R$1.500.'],decks:{sur:shuffle([...Array(12).keys()],Math.random),not:shuffle([...Array(12).keys()],Math.random)}};SND.play('shuffle');game();};}
+  if(!G){setup();return;}game();
+  function game(){const S=Math.min(BW(),innerHeight-210);const cs=S/11;let busy=false,phase='roll',lastDice=[1,1];
+    m.innerHTML=`<div class="mgboard" id="bd" style="width:${S}px;height:${S}px;--cs:${cs}px"></div><div class="mgpls" id="pls"></div><div class="row2"><button class="btn" id="build">🏠 Construir</button><button class="btn" id="end">🏁 Encerrar jogo</button></div>`;
+    const bd=$('#bd');const cellRC=i=>i<=10?[10,10-i]:i<=20?[10-(i-10),0]:i<=30?[0,i-20]:[i-30,10];
+    const P=()=>G.pl[G.turn];const save=()=>{store.d.prog[k]=G;store.save();};const log=t=>{G.log.unshift(t);G.log=G.log.slice(0,6);};
+    function render(){let h='';MG_SQ.forEach((s,i)=>{const[r,c]=cellRC(i);const o=G.own[i];const col=s[2]?MG_GC[s[2]]:'';const ic={go:'🏁',sur:'🎁',not:'📰',tax:'💸',tr:'🚌',ut:s[1].startsWith('CPFL')?'💡':'💧',jail:'🚔',park:'🌳',gojail:'👮'}[s[0]]||'';
+        const side=i<10?'b':i<20?'l':i<30?'t':'r';const hs=G.h[i]||0;
+        h+=`<div class="mgc ${side}${i%10===0?' cor':''}" data-i="${i}" style="grid-row:${r+1};grid-column:${c+1}">${col?`<i class="bar" style="background:${col}"></i>`:''}<span class="nm">${ic?`<em>${ic}</em>`:''}${MG_SHORT(s[1])}</span>${s[3]&&o==null?`<span class="pr">${s[3]}</span>`:s[0]==='tr'&&o==null||s[0]==='ut'&&o==null?`<span class="pr">${s[2]||(s[0]==='tr'?200:150)}</span>`:''}${o!=null?`<i class="own" style="background:${G.pl[o].c}"></i>`:''}${hs?`<span class="hs">${hs===5?'🏨':'🏠'.repeat(hs)}</span>`:''}<span class="tks">${G.pl.map((p,pi)=>!p.out&&p.pos===i?`<b style="background:${p.c}"></b>`:'').join('')}</span></div>`;});
+      const p=P();h+=`<div class="mgmid"><div class="mglogo sm"><b>MAGNATA</b><span>RIBEIRÃO</span></div><div class="dz" id="dz">${dieSvg(lastDice[0])}${dieSvg(lastDice[1])}</div>
+        <div class="who" style="--c:${p.c}"><b>${esc(p.n)}</b> · R$${p.m}${p.jail?' · 🚔 detido':''}</div><div class="acts" id="acts"></div><div class="lg">${G.log.slice(0,3).map(esc).join('<br>')}</div></div>`;
+      bd.innerHTML=h;$('#pls').innerHTML=G.pl.map((q,i)=>`<div class="mgp${i===G.turn?' on':''}${q.out?' out':''}" style="--c:${q.c}"><span class="tk"></span><b>${esc(q.n)}${q.ai?' 🤖':''}</b><span>R$${q.m}</span><small>${Object.keys(G.own).filter(j=>G.own[j]===i).length} imóveis</small></div>`).join('');acts();}
+    function acts(){const a=$('#acts');if(!a)return;const p=P();if(busy||p.ai){a.innerHTML='';return;}
+      if(phase==='roll'){a.innerHTML=p.jail?`<button class="btn pri" data-a="roll">🎲 Tentar dupla</button>${p.m>=50?'<button class="btn" data-a="pay">Pagar R$50</button>':''}${p.free?'<button class="btn" data-a="card">Usar cartão</button>':''}`:`<button class="btn pri" data-a="roll">🎲 Jogar dados</button>`;}
+      else if(phase==='buy'){const s=MG_SQ[p.pos];const pr=s[3]||(s[0]==='tr'?200:150);a.innerHTML=`<button class="btn pri" data-a="buy">Comprar R$${pr}</button><button class="btn" data-a="skip">Não comprar</button>`;}
+      else if(phase==='end'){a.innerHTML=`<button class="btn pri" data-a="next">Passar a vez ➜</button>`;}}
+    function money(p,v,to){p.m-=v;if(to!=null)G.pl[to].m+=v;if(p.m<0)raise(p,to);}
+    function raise(p,to){const pi=G.pl.indexOf(p);// vende casas e hipoteca até cobrir
+      for(const i of Object.keys(G.own).map(Number).filter(i=>G.own[i]===pi).sort((a,b)=>b-a)){while(p.m<0&&G.h[i]){G.h[i]--;p.m+=mgHouseCost(i)/2;}}
+      for(const i of Object.keys(G.own).map(Number).filter(i=>G.own[i]===pi)){if(p.m>=0)break;if(!G.mort[i]){G.mort[i]=1;p.m+=Math.round((MG_SQ[i][3]||(MG_SQ[i][0]==='tr'?200:150))/2);}}
+      if(p.m<0){p.out=true;log(`${p.n} faliu!`);SND.play('error');for(const i of Object.keys(G.own).map(Number))if(G.own[i]===pi){if(to!=null)G.own[i]=to;else delete G.own[i];G.h[i]=0;delete G.mort[i];}if(to!=null)G.pl[to].m+=Math.max(0,p.m);p.m=0;
+        const alive=G.pl.filter(q=>!q.out);if(alive.length===1)finish(alive[0],'Todos os outros faliram.');}else log(`${p.n} vendeu casas/hipotecou para pagar.`);}
+    function finish(w,why){delete store.d.prog[k];store.save();stat('magnata',0,w.ai?'d':'v');resultModal('v',w.n+' é o Magnata de Ribeirão! 🏆',why,()=>replaceScreen(play,g,0,0));}
+    function worth(p){const pi=G.pl.indexOf(p);let v=p.m;for(const i in G.own)if(G.own[i]===pi){v+=(MG_SQ[i][3]||(MG_SQ[i][0]==='tr'?200:150))*(G.mort[i]?0.5:1)+(G.h[i]||0)*mgHouseCost(+i);}return v;}
+    function moveTo(target,pass,cb){const p=P();const stepF=()=>{if(p.pos===target){render();return cb();}p.pos=(p.pos+1)%40;if(p.pos===0&&pass){p.m+=200;log(`${p.n} passou pelo Início: +R$200`);SND.play('good',1,0.5);}SND.play('tap',1.2,0.4);render();later(stepF,140);};stepF();}
+    function sendJail(){const p=P();p.pos=10;p.jail=1;G.dbl=0;log(`${p.n} foi para a detenção!`);SND.play('error',1,0.6);buzz(40);phase='end';render();save();autoAI();}
+    function land(dsum){const p=P(),pi=G.turn,s=MG_SQ[p.pos],i=p.pos;
+      if(s[0]==='p'||s[0]==='tr'||s[0]==='ut'){const o=G.own[i];if(o==null){phase='buy';}else if(o!==pi&&!G.mort[i]&&!G.pl[o].out){const r=mgRent(G,i,dsum);money(p,r,o);log(`${p.n} pagou R$${r} de aluguel a ${G.pl[o].n}`);SND.play('clink',1,0.6);phase='end';}else phase='end';}
+      else if(s[0]==='tax'){money(p,s[2]);log(`${p.n} pagou R$${s[2]} de ${s[1]}`);SND.play('clink');phase='end';}
+      else if(s[0]==='gojail'){return sendJail();}
+      else if(s[0]==='sur'||s[0]==='not'){const dk=G.decks[s[0]];const ci=dk.shift();dk.push(ci);const[txt,act]=MG_CARDS[s[0]][ci];log(`${s[0]==='sur'?'🎁':'📰'} ${txt}`);SND.play('card');
+        const after=()=>{phase=phase==='buy'?'buy':'end';render();save();autoAI();};
+        cardModal(s[0]==='sur'?'Surpresa':'Notícia',txt,()=>{
+          if(typeof act==='function'){act(p);if(p.m<0)raise(p,null);}
+          else if(act==='bday'){G.pl.forEach((q,qi)=>{if(qi!==pi&&!q.out){money(q,10,pi);}});}
+          else if(act==='free'){p.free++;}
+          else if(act==='jail'){return sendJail();}
+          else if(act==='repair'){let v=0;for(const j in G.h)if(G.own[j]===pi)v+=G.h[j]===5?100:G.h[j]*25;money(p,v);}
+          else if(act.to!=null){return moveTo(act.to,true,()=>land(dsum));}
+          else if(act.back){p.pos=(p.pos+40-act.back)%40;render();return land(dsum);}
+          after();});return;}
+      else phase='end';
+      render();save();autoAI();}
+    function cardModal(title,txt,cb){if(P().ai){later(cb,900);return;}const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="md mgcard"><h2>${title}</h2><p>${esc(txt)}</p><div class="mb"><button class="btn pri">OK</button></div></div>`;o.querySelector('button').onclick=()=>{o.remove();cb();};document.body.appendChild(o);cleanupFns.push(()=>o.remove());}
+    function roll(){const p=P();busy=true;render();const d=[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)];SND.play('roll');let k2=0;
+      const anim=()=>{k2++;lastDice=[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)];const dz=$('#dz');if(dz)dz.innerHTML=dieSvg(lastDice[0])+dieSvg(lastDice[1]);if(k2<8)return later(anim,60);lastDice=d;busy=false;afterRoll(d);};anim();}
+    function afterRoll(d){const p=P();const dbl=d[0]===d[1],sum=d[0]+d[1];
+      if(p.jail){if(dbl){p.jail=0;log(`${p.n} tirou dupla e saiu da detenção`);}else{p.jail++;if(p.jail>3){money(p,50);p.jail=0;log(`${p.n} pagou R$50 e saiu`);}else{log(`${p.n} continua detido`);phase='end';render();save();return autoAI();}}}
+      else if(dbl){G.dbl++;if(G.dbl>=3){G.dbl=0;return sendJail();}}else G.dbl=0;
+      busy=true;moveTo((p.pos+sum)%40,true,()=>{busy=false;G.lastSum=sum;land(sum);});}
+    function next(){const p=P();if(G.dbl>0&&!p.jail&&!p.out){phase='roll';log(`${p.n} tirou dupla: joga de novo`);render();save();return autoAI();}
+      G.dbl=0;do{G.turn=(G.turn+1)%G.pl.length;}while(G.pl[G.turn].out);phase='roll';render();save();autoAI();}
+    function buy(){const p=P(),i=p.pos,s=MG_SQ[i];const pr=s[3]||(s[0]==='tr'?200:150);if(p.m<pr){toast('Dinheiro insuficiente');return;}p.m-=pr;G.own[i]=G.turn;log(`${p.n} comprou ${s[1]} por R$${pr}`);SND.play('good');phase='end';render();save();autoAI();}
+    function groups(pi){const out=[];Object.keys(MG_GC).forEach(gc=>{const js=MG_SQ.map((q,j)=>q[2]===gc?j:-1).filter(j=>j>=0);if(js.every(j=>G.own[j]===pi&&!G.mort[j]))out.push(js);});return out;}
+    function buildModal(){const p=P(),pi=G.turn;const gs=groups(pi);if(!gs.length){toast('Para construir, tenha todos os bairros de uma cor');return;}
+      const o=document.createElement('div');o.className='ov';const drawB=()=>{o.innerHTML=`<div class="md"><h2>Construir</h2><p>Você tem R$${p.m}</p>${gs.map(js=>js.map(j=>`<div class="bld"><i style="background:${MG_GC[MG_SQ[j][2]]}"></i><span>${MG_SQ[j][1]}</span><b>${G.h[j]===5?'🏨':'🏠'.repeat(G.h[j]||0)||'—'}</b><button class="btn sm" data-j="${j}" ${G.h[j]>=5||p.m<mgHouseCost(j)?'disabled':''}>+ R$${mgHouseCost(j)}</button></div>`).join('')).join('')}<div class="mb"><button class="btn pri" id="ok">Pronto</button></div></div>`;
+        o.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;p.m-=mgHouseCost(j);G.h[j]=(G.h[j]||0)+1;SND.play('place');log(`${p.n} construiu em ${MG_SQ[j][1]}`);save();drawB();});o.querySelector('#ok').onclick=()=>{o.remove();render();};};
+      drawB();document.body.appendChild(o);cleanupFns.push(()=>o.remove());}
+    function autoAI(){const p=P();if(p.out){busy=false;return later(next,600);}if(!p.ai)return acts();busy=true;render();later(()=>{busy=false;
+        if(phase==='roll'){if(p.jail&&p.m>300){money(p,50);p.jail=0;log(`${p.n} pagou R$50 para sair`);}else if(p.jail&&p.free){p.free--;p.jail=0;log(`${p.n} usou o cartão de saída`);}roll();}
+        else if(phase==='buy'){const s=MG_SQ[p.pos];const pr=s[3]||(s[0]==='tr'?200:150);if(p.m-pr>=120)buy();else{log(`${p.n} não comprou ${s[1]}`);phase='end';render();save();autoAI();}}
+        else if(phase==='end'){for(const js of groups(G.turn))for(const j of js)while((G.h[j]||0)<5&&p.m-mgHouseCost(j)>=250){p.m-=mgHouseCost(j);G.h[j]=(G.h[j]||0)+1;log(`${p.n} construiu em ${MG_SQ[j][1]}`);}next();}},800);}
+    bd.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){const a=b.dataset.a,p=P();if(busy||p.ai)return;
+        if(a==='roll')roll();else if(a==='pay'){money(p,50);p.jail=0;log(`${p.n} pagou R$50 e saiu`);render();save();}else if(a==='card'){p.free--;p.jail=0;log(`${p.n} usou o cartão`);render();save();}
+        else if(a==='buy')buy();else if(a==='skip'){phase='end';render();save();}else if(a==='next')next();return;}
+      const c=e.target.closest('.mgc');if(!c)return;const i=+c.dataset.i,s=MG_SQ[i];const o=G.own[i];
+      if(s[0]!=='p'&&s[0]!=='tr'&&s[0]!=='ut'){toast(s[1]);return;}const base=s[3]?Math.round(s[3]/12.5):0;
+      modal(`<h2>${s[1]}</h2>${s[2]&&MG_GC[s[2]]?`<div class="mgbar" style="background:${MG_GC[s[2]]}"></div>`:''}<p>Preço: R$${s[3]||(s[0]==='tr'?200:150)}<br>${s[0]==='p'?`Aluguel: R$${base} · cor completa R$${base*2}<br>1 casa R$${base*5} · 2 casas R$${base*15}<br>3 casas R$${base*40} · 4 casas R$${base*55}<br>Hotel R$${base*70} · casa custa R$${mgHouseCost(i)}`:s[0]==='tr'?'Aluguel: R$25, 50, 100 ou 200 (conforme quantos transportes o dono tem)':'Aluguel: 4× os dados (10× se tiver água e energia)'}<br>Dono: <b>${o!=null?esc(G.pl[o].n):'ninguém'}</b>${G.mort[i]?' (hipotecado)':''}</p>`,[['Fechar']]);});
+    $('#build').onclick=()=>{if(busy||P().ai)return;buildModal();};
+    $('#end').onclick=()=>modal('<h2>Encerrar o jogo?</h2><p>Ganha quem tiver mais patrimônio (dinheiro + imóveis + casas).</p>',[['Encerrar e ver o vencedor',()=>{const alive=G.pl.filter(q=>!q.out).sort((a,b)=>worth(b)-worth(a));finish(alive[0],alive.map(q=>`${esc(q.n)}: R$${Math.round(worth(q))}`).join('<br>'));},'pri'],['Continuar jogando']]);
+    render();autoAI();}}
 
 stack.push([home,[]]);if(!EMB)try{history.replaceState({n:1},"");}catch(e){}
 window.DVA={store,CACHE,PZBANK};home();

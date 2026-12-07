@@ -4,7 +4,7 @@ Todos os DVA Logic Games num app só, separados por tipo, todos com níveis Fác
 
 - **Raciocínio:** Sudoku (6 tipos), 2048, Nonograma, Shikaku, Cross Sums, Liga as Cores, Ordena as Cores, Porcas e Parafusos, Escape, Flechas, Memória e Memória Sonora
 - **Palavras:** Palavras Cruzadas e Caça-Palavras
-- **Tabuleiro:** Xadrez, Puzzles de Xadrez, Damas, Jogo da Velha, 4 Seguidos, Ludo e Dominó
+- **Tabuleiro:** Xadrez, Puzzles de Xadrez, Damas, Jogo da Velha, 4 Seguidos, Ludo, Dominó e Magnata Ribeirão (negócios de imóveis, 2 a 4 jogadores)
 - **Cartas:** Paciência Spider, Spiderette, FreeCell, Spades, Color Cards e Yatzy
 - **Ação:** Sinuca e Arco e Flecha
 
