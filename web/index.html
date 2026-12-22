@@ -1909,16 +1909,31 @@ function simonUI(m,l){const k='simon|'+l;const dur=[620,440,300][l];const W=Math
   const R=W/2,ri=R*0.42,quads=[['#2ed573',-90],['#ff4757',0],['#ffc312',90],['#3d8bfd',180]];
   const arc=(a0,a1,ro,rin)=>{const p=(a,r)=>[R+r*Math.cos(a*Math.PI/180),R+r*Math.sin(a*Math.PI/180)];const[x1,y1]=p(a0,ro),[x2,y2]=p(a1,ro),[x3,y3]=p(a1,rin),[x4,y4]=p(a0,rin);return`M${x1} ${y1} A${ro} ${ro} 0 0 1 ${x2} ${y2} L${x3} ${y3} A${rin} ${rin} 0 0 0 ${x4} ${y4}Z`;};
   m.innerHTML=`${sub(l,0)}<div class="scores"><div><small>PONTOS</small><b id="sc">0</b></div><div><small>RECORDE</small><b id="bs">${store.d.best[k]||0}</b></div></div>
-  <div class="seg" id="smode">${['🎵 Básico','💥 Explosivo','🎧 3D'].map((t,i)=>`<button data-m="${i}" class="${(store.d.set.simon||0)===i?'on':''}">${t}</button>`).join('')}</div>
+  <div class="seg" id="smode">${['🎵 Clássico','🔔 Sinos','🌌 Espacial'].map((t,i)=>`<button data-m="${i}" class="${(store.d.set.simon||0)===i?'on':''}">${t}</button>`).join('')}</div>
   <svg class="simon" id="sm" width="${W}" height="${W}" viewBox="0 0 ${W} ${W}"><circle cx="${R}" cy="${R}" r="${R-2}" fill="#14263a"/>${quads.map(([c,a],i)=>`<path data-q="${i}" d="${arc(a+3,a+87,R-10,ri)}" fill="${c}"/>`).join('')}<circle cx="${R}" cy="${R}" r="${ri-8}" fill="#0d1a29"/><text id="ct" x="${R}" y="${R+8}" text-anchor="middle" font-size="${Math.round(R*0.2)}" font-weight="700" fill="#fff">Começar</text></svg>
-  <div class="hint2">Veja e escute a sequência e depois repita tocando nas cores. A cada rodada entra mais uma.<br>🎧 3D: cada cor toca de um lado (azul à esquerda, vermelho à direita). Fica melhor com fone ou com o aparelho deitado.</div>`;
+  <div class="hint2">Veja e escute a sequência e depois repita tocando nas cores. A cada rodada entra mais uma.<br>O som sai do lado da cor: as da esquerda na caixa esquerda e as da direita na direita. 🌌 Espacial: as cores de cima soam na frente e as de baixo atrás de você, com eco de sala (fica incrível com fone).</div>`;
   const sv=$("#sm"),ct=$("#ct");const qs=sv.querySelectorAll('path');
-  const PANS=[-0.45,1,0.45,-1];
+  // quadrantes: 0 verde (cima-direita) 1 vermelho (baixo-direita) 2 amarelo (baixo-esquerda) 3 azul (cima-esquerda)
+  const PANS=[0.75,0.75,-0.75,-0.75],POS=[[1.2,.3,-1],[1.2,-.2,1],[-1.2,-.2,1],[-1.2,.3,-1]],FREQ=[329.63,440,277.18,164.81];
+  let verb=null;
+  function ac(){SND.init();const c=SND.ctx;if(!c)return null;try{if(c.state==='suspended')c.resume();}catch(e){}return c;}
+  function reverb(c){if(verb&&verb.context===c)return verb;const len=c.sampleRate*2.2,b=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}
+    const cv=c.createConvolver();cv.buffer=b;const g=c.createGain();g.gain.value=.55;cv.connect(g).connect(c.destination);verb=cv;return cv;}
+  function bell(i,ms){const c=ac();if(!c||!store.d.set.snd)return;const t=c.currentTime,f=FREQ[i]*2,out=c.createGain();out.gain.value=.55;
+    const pn=c.createStereoPanner?c.createStereoPanner():null;if(pn){pn.pan.value=PANS[i];out.connect(pn).connect(c.destination);}else out.connect(c.destination);out.connect(reverb(c));
+    [[1,1,1.6],[2,.5,1.1],[2.76,.35,.8],[5.4,.18,.45],[8.1,.08,.25]].forEach(([r,a,d])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*.5,t+.004);g.gain.exponentialRampToValueAtTime(.0008,t+d*(.6+ms/900));o.connect(g).connect(out);o.start(t);o.stop(t+d*2);});}
+  function space(i,ms){const c=ac();if(!c||!store.d.set.snd)return;const t=c.currentTime,f=FREQ[i],dur=Math.max(.25,ms/1000+.15);
+    const pn=c.createPanner();pn.panningModel='HRTF';pn.distanceModel='inverse';pn.refDistance=1;const[x,y,z]=POS[i];
+    const setP=(px,py,pz,at)=>{if(pn.positionX){pn.positionX.linearRampToValueAtTime(px,at);pn.positionY.linearRampToValueAtTime(py,at);pn.positionZ.linearRampToValueAtTime(pz,at);}else pn.setPosition(px,py,pz);};
+    if(pn.positionX){pn.positionX.setValueAtTime(x*.15,t);pn.positionY.setValueAtTime(y,t);pn.positionZ.setValueAtTime(z*.15,t);}setP(x,y,z,t+.18);
+    const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.02);g.gain.setValueAtTime(.42,t+dur*.6);g.gain.exponentialRampToValueAtTime(.001,t+dur+.35);
+    const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(900,t);lp.frequency.exponentialRampToValueAtTime(4200,t+.12);
+    [[1,'triangle',.7],[2,'sine',.25],[.5,'sine',.35]].forEach(([r,ty,a])=>{const o=c.createOscillator(),og=c.createGain();o.type=ty;o.frequency.value=f*r;o.detune.value=(Math.random()-.5)*6;og.gain.value=a;o.connect(og).connect(lp);o.start(t);o.stop(t+dur+.5);});
+    lp.connect(g).connect(pn);pn.connect(c.destination);const wet=c.createGain();wet.gain.value=.8;pn.connect(wet).connect(reverb(c));}
   function flash(i,ms){qs[i].classList.add('lit');const md=store.d.set.simon||0;
-    if(md===1){SND.play('e'+i,1,0.95);sv.classList.remove('boom');void sv.getBoundingClientRect();sv.classList.add('boom');buzz([40,30,40][i%3]||40);}
-    else if(md===2)SND.play('s'+i,1,1,PANS[i]);else SND.play('s'+i);
+    if(md===1)bell(i,ms);else if(md===2)space(i,ms);else SND.play('s'+i,1,1,PANS[i]);
     later(()=>qs[i].classList.remove('lit'),ms);}
-  m.querySelector('#smode').onclick=e=>{const b=e.target.closest('button');if(!b)return;store.d.set.simon=+b.dataset.m;store.save();m.querySelectorAll('#smode button').forEach(x=>x.classList.toggle('on',x===b));flash(+b.dataset.m===2?3:0,300);if(+b.dataset.m===2)later(()=>flash(1,300),350);};
+  m.querySelector('#smode').onclick=e=>{const b=e.target.closest('button');if(!b)return;store.d.set.simon=+b.dataset.m;store.save();m.querySelectorAll('#smode button').forEach(x=>x.classList.toggle('on',x===b));flash(3,260);later(()=>flash(0,260),300);later(()=>flash(2,260),600);later(()=>flash(1,260),900);};
   function playSeq(){stt='show';ct.textContent='Observe';let d=500;seq.forEach((q,j)=>{later(()=>flash(q,dur*0.7),d);d+=dur;});later(()=>{stt='input';pos=0;ct.textContent='Sua vez';},d);}
   function next(){seq.push(Math.floor(Math.random()*4));$('#sc').textContent=score;playSeq();}
   function start(){seq=[];score=0;next();}
@@ -2809,7 +2824,7 @@ const MANUAL={
   blocos:['Encaixe as peças na grade 8×8 e faça o maior número de pontos.',['Arraste uma das 3 peças de baixo para a grade (a peça fica um pouco acima do dedo, para você enxergar).','Linha ou coluna completa some e dá pontos. Limpar várias de uma vez ou seguidas dá COMBO.','Quando as 3 peças forem usadas, vêm mais 3. Se nenhuma couber, fim de jogo.'],'Deixe sempre espaço para a peça grande 3×3 e para as retas de 5.'],
   woodoku:['O quebra-cabeça de madeira 9×9.',['Arraste as peças para a grade.','Some uma linha, uma coluna ou um quadrado 3×3 completo.','Limpar várias coisas de uma vez ou seguidas dá combo. Sem lugar para nenhuma peça, acabou.'],'Tente fechar os quadrados 3×3: eles valem tanto quanto uma linha.'],
   memory:['Encontre todos os pares de cartas.',['Toque em duas cartas para virar.','Se forem iguais, ficam abertas; se não, viram de volta.','Termine com menos jogadas e menos tempo.'],'Lembre a posição de cada carta que já viu, mesmo as que não formaram par.'],
-  simon:['Memória sonora: repita a sequência de luzes e sons.',['O celular toca uma sequência; toque nas cores na mesma ordem.','A cada rodada entra mais uma cor.','Escolha o som: Básico, Explosivo ou 3D (cada cor sai de um lado da caixa de som).'],'Cante as notas baixinho ou dê nome às cores para lembrar melhor.'],
+  simon:['Memória sonora: repita a sequência de luzes e sons.',['O celular toca uma sequência; toque nas cores na mesma ordem.','A cada rodada entra mais uma cor.','Escolha o som: Clássico, Sinos ou Espacial. As cores da esquerda tocam na caixa esquerda e as da direita na direita; no Espacial, as de cima soam na frente e as de baixo atrás (melhor com fone).'],'Cante as notas baixinho ou dê nome às cores para lembrar melhor.'],
   damas:['Damas com regras brasileiras.',['As peças andam na diagonal, para a frente; capturam pulando a peça adversária (também para trás).','Captura é obrigatória e vale a jogada que captura mais peças.','Chegou na última linha, vira dama: anda várias casas na diagonal (dama voadora).'],'Mantenha as peças juntas e a última fileira protegida.'],
   velha:['Jogo da velha: faça 3 em linha.',['Toque numa casa vazia para jogar.','Linha, coluna ou diagonal valem.'],'Comece pelo centro ou por um canto.'],
   c4:['4 Seguidos: alinhe 4 fichas da sua cor.',['Toque numa coluna: a ficha cai até o fundo.','Vale horizontal, vertical e diagonal.'],'Jogue pelo meio: as colunas centrais fazem mais linhas.'],
