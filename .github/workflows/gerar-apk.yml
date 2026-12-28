@@ -39,6 +39,12 @@ jobs:
       - name: Renomear com a versão
         run: cp android/app/build/outputs/apk/release/app-release.apk "DVALogic-v${VERSAO}.apk"
 
+      - name: Versão para navegador (pasta web em .zip)
+        run: |
+          rm -rf webzip && mkdir webzip && cp -r web/. webzip/
+          sed -i "s/__APP_VERSION__/${VERSAO}/g" webzip/index.html
+          (cd webzip && zip -qr "../DVALogic-v${VERSAO}-web.zip" .)
+
       - uses: actions/upload-artifact@v4
         with:
           name: DVALogic-v${{ env.VERSAO }}
@@ -49,7 +55,9 @@ jobs:
         with:
           tag_name: v${{ env.VERSAO }}
           name: DVA Logic v${{ env.VERSAO }}
-          files: DVALogic-v${{ env.VERSAO }}.apk
+          files: |
+            DVALogic-v${{ env.VERSAO }}.apk
+            DVALogic-v${{ env.VERSAO }}-web.zip
           body: |
             Toque em **DVALogic-v${{ env.VERSAO }}.apk** abaixo para baixar e instalar no Android (celular ou tablet).
             A versão também aparece no app, na tela **Sobre** (ⓘ).
