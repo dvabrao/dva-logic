@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir -p android/app/src/main/assets/www
           cp -r web/. android/app/src/main/assets/www/
-          sed -i "s/__APP_VERSION__/${VERSAO}/g" android/app/src/main/assets/www/index.html
+          sed -i "s/__APP_VERSION__/${VERSAO}/g" android/app/src/main/assets/www/index.html android/app/src/main/assets/www/atari/index.html
           grep -q "${VERSAO}" android/app/src/main/assets/www/index.html
 
       - name: Compilar o APK
@@ -42,7 +42,7 @@ jobs:
       - name: Versão para navegador (pasta web em .zip)
         run: |
           rm -rf webzip && mkdir webzip && cp -r web/. webzip/
-          sed -i "s/__APP_VERSION__/${VERSAO}/g" webzip/index.html
+          sed -i "s/__APP_VERSION__/${VERSAO}/g" webzip/index.html webzip/atari/index.html
           (cd webzip && zip -qr "../DVALogic-v${VERSAO}-web.zip" .)
 
       - uses: actions/upload-artifact@v4

@@ -8,7 +8,7 @@ Todos os DVA Logic Games num app só, separados por tipo, todos com níveis Fác
 - **Tabuleiro:** Damas, Jogo da Velha, 4 Seguidos, Ludo, Dominó, Dominó de Pontos e Magnata Ribeirão
 - **Cartas:** Paciência, Paciência Spider, Spiderette, FreeCell, Spades, Color Cards e Yatzy
 - **Ação:** Sinuca e Arco e Flecha
-- **Atari** (o antigo Kagorama): Patrulha do Rio, Rali de Resistência, Invasores, Quebra-Tijolos, Come-Come, Pinball (4 mesas), Cata-Cocô e Pingue-Pongue
+- **Atari** (jogos de fliperama): Patrulha do Rio, Rali de Resistência, Invasores, Quebra-Tijolos, Come-Come, Pinball (4 mesas), Cata-Cocô e Pingue-Pongue
 
 Todo jogo tem o seu **📖 Como jogar**.
 
